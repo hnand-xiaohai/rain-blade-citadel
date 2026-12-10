@@ -769,6 +769,7 @@
         weapons: world.player.weapons.slice(),
         vy: Math.round(world.player.vy * 100) / 100,
         onGround: world.player.onGround,
+        landCushionFrames: world.player.landCushionFrames | 0,
         facing: world.player.facing,
         parryCd: world.player.parryCooldown,
         delayArmed: world.player.delayFinisherArmed,

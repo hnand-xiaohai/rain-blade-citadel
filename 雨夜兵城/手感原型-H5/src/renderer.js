@@ -55,6 +55,9 @@
     'Q_SPR_01', 'Q_SPR_02', 'Q_SPR_03', 'Q_SPR_04', 'Q_SPR_05', 'Q_SPR_06', 'Q_SPR_07', 'Q_SPR_08',
     'Q_SPR_09', 'Q_SPR_10', 'Q_SPR_11', 'Q_SPR_12',
     'Q_HAM_01', 'Q_HAM_02', 'Q_HAM_03', 'Q_HAM_04', 'Q_HAM_05', 'Q_HAM_06', 'Q_HAM_07', 'Q_HAM_08',
+    // —— 副兵器专属 8 帧持械跑图（拳铠 / 重锤）——
+    'Q_FIST_RUN_01', 'Q_FIST_RUN_02', 'Q_FIST_RUN_03', 'Q_FIST_RUN_04', 'Q_FIST_RUN_05', 'Q_FIST_RUN_06', 'Q_FIST_RUN_07', 'Q_FIST_RUN_08',
+    'Q_HAM_RUN_01', 'Q_HAM_RUN_02', 'Q_HAM_RUN_03', 'Q_HAM_RUN_04', 'Q_HAM_RUN_05', 'Q_HAM_RUN_06', 'Q_HAM_RUN_07', 'Q_HAM_RUN_08',
     // —— 第一章 6 种全新武侠怪 + Boss「红衣女鬼」42 帧定稿序列帧 ——
     'DT_01', 'DT_02', 'DT_03', 'DT_04', 'DT_05', 'DT_06', // E01 短打影贼
     'IS_01', 'IS_02', 'IS_03', 'IS_04', 'IS_05', 'IS_06', // E02 铁盾刀客
@@ -818,18 +821,34 @@
     // 方案 A 主角「60帧多帧动画 + 黄金关键帧」选择器
     _selectPlanAHeroSprite(p, wId) {
       if (p.state === 'hurt') {
-        const k = this._pickReady(p.stateFrame < 6 ? 'Q_HURT_01' : 'Q_HURT_02', 'Q5_02');
-        return { key: k, rot: -0.08, sx: 1.0, sy: 1.0 };
+        // 轻受击折腰 -> 重受击后仰 -> 长时间硬直滑入倒地伏地
+        const f = p.stateFrame;
+        const k = f < 6 ? this._pickReady('Q_HURT_01', 'Q5_02')
+          : f < 16 ? this._pickReady('Q_HURT_02', 'Q5_02')
+          : this._pickReady('Q_DOWN_01', this._pickReady('Q_HURT_02', 'Q5_02'));
+        return { key: k, rot: f < 16 ? -0.08 : -0.02, sx: 1.0, sy: 1.0 };
       }
 
-      // 招架架刀：双手横持古剑压身前挡
+      // 招架架刀：双手横持古剑压身前挡，第三帧是格挡到位/反弹的定势
       if (p.state === 'parry') {
-        const brace = p.stateFrame <= 8 ? 1.03 : 1.0;
-        const k = this._pickReady(p.stateFrame <= 8 ? 'Q_PARRY_01' : 'Q_PARRY_02', 'Q5_01');
+        const f = p.stateFrame;
+        const brace = f <= 8 ? 1.03 : 1.0;
+        const k = f <= 4 ? this._pickReady('Q_PARRY_01', 'Q5_01')
+          : f <= 12 ? this._pickReady('Q_PARRY_02', 'Q5_01')
+          : this._pickReady('Q_PARRY_03', this._pickReady('Q_PARRY_02', 'Q5_01'));
         return { key: k, rot: 0, sx: brace, sy: 0.99 };
       }
 
-      // 三种随机闪避各自对应 2 帧高流畅原画
+      // 倒地 / 起身：被击倒后贴地蜷伏，再翻身撑起
+      if (p.state === 'down' || p.state === 'knockdown') {
+        const f = p.stateFrame || 0;
+        const k = f <= 8 ? this._pickReady('Q_DOWN_01', 'Q_HURT_02')
+          : f <= 18 ? this._pickReady('Q_RISE_01', this._pickReady('Q_DOWN_01', 'Q_HURT_02'))
+          : this._pickReady('Q_RISE_02', this._pickReady('Q_RISE_01', 'Q_HURT_02'));
+        return { key: k, rot: 0, sx: 1.0, sy: 1.0 };
+      }
+
+      // 闪避：三种闪避各自多帧推进
       if (p.state === 'dodge') {
         const f = p.stateFrame;
         if (p.dodgeStyle === 'roll') {
@@ -837,13 +856,13 @@
           const k = f < 3 ? this._pickReady('Q_RUN_01', 'Q1_02')
             : f <= 8 ? this._pickReady('Q_ROLL_01', 'Q1_05')
             : f <= 14 ? this._pickReady('Q_ROLL_02', this._pickReady('Q_ROLL_01', 'Q1_05'))
-            : this._pickReady('Q_IDLE_01', 'Q1_01');
+            : this._pickReady('Q_ROLL_03', 'Q_IDLE_01');
           return { key: k, rot: rollRot, sx: 1.02, sy: 0.98 };
         }
         if (p.dodgeStyle === 'swallow') {
           const k = f <= 7 ? this._pickReady('Q_SLIDE_01', 'Q1_06')
             : f <= 14 ? this._pickReady('Q_SLIDE_02', this._pickReady('Q_SLIDE_01', 'Q1_06'))
-            : this._pickReady('Q_IDLE_01', 'Q1_01');
+            : this._pickReady('Q_SLIDE_03', 'Q_IDLE_01');
           return { key: k, rot: 0, sx: 1.02, sy: 0.99 };
         }
         const k = f <= 8 ? this._pickReady('Q_DASH_01', this._pickReady('Q_SLIDE_01', 'Q1_06'))
@@ -919,7 +938,7 @@
         };
       }
 
-      // 跳跃/滞空 8 帧弧线（起跳 -> 上升 -> 顶点 -> 下落 -> 急坠）
+      // 跳跃/滞空弧线（起跳蹬地 -> 上升 -> 顶点翻身 -> 下落 -> 急坠 -> 落地屈膝弯身）
       if (!p.onGround || p.state === 'jump') {
         const vy = p.vy || 0;
         const k = vy > 8 ? this._pickReady('Q_JUMP_01', this._pickReady('Q_JUMP_02', JUMP_SPRITE))
@@ -927,23 +946,44 @@
           : vy > 0 ? this._pickReady('Q_JUMP_03', this._pickReady('Q_JUMP_02', JUMP_SPRITE))
           : vy > -3 ? this._pickReady('Q_JUMP_04', this._pickReady('Q_JUMP_02', JUMP_SPRITE))
           : vy > -7 ? this._pickReady('Q_JUMP_05', this._pickReady('Q_JUMP_04', JUMP_SPRITE))
-          : this._pickReady('Q_JUMP_06', this._pickReady('Q_JUMP_04', JUMP_SPRITE));
+          : vy > -13 ? this._pickReady('Q_JUMP_06', this._pickReady('Q_JUMP_04', JUMP_SPRITE))
+          : this._pickReady('Q_JUMP_08', this._pickReady('Q_JUMP_06', JUMP_SPRITE));
         return { key: k, rot: 0, sx: 0.99, sy: 1.01 };
+      }
+
+      // 刚落地的那几帧：屈膝卸力缓冲。跑动落地不插这段——那样会把腿冻住
+      // 150ms，读起来像卡帧；只有站稳落地才卸力。
+      if (p.onGround && Math.abs(p.vx) < 3.0
+          && this.world._landBufferActive && this.world._landBufferActive()
+          && (p.state === 'idle' || p.state === 'run')) {
+        const k = (p.landCushionFrames || 0) > 4
+          ? this._pickReady('Q_JUMP_07', 'Q_JUMP_08')
+          : this._pickReady('Q_JUMP_08', 'Q_IDLE_01');
+        return { key: k, rot: 0, sx: 1.0, sy: 1.0 };
       }
 
       // 疾跑步态循环：全兵器统一走丝滑 8 帧步态（彻底消除“边打空气边滑步”），按兵器区分步频与体态重量感！
       if (p.state === 'run') {
-        const runFrames = this._pickReady(
-          ['Q_RUN_01', 'Q_RUN_02', 'Q_RUN_03', 'Q_RUN_04', 'Q_RUN_05', 'Q_RUN_06', 'Q_RUN_07', 'Q_RUN_08'],
+        // 起步：速度还没起来的那两帧用前倾蹬地，之后交给步态
+        if (Math.abs(p.vx) < 3.0) {
+          const startK = this._pickReady('Q_START_01', null);
+          if (startK) return { key: startK, rot: 0.03, sx: 1.01, sy: 0.98 };
+        }
+        // 拳铠/重锤走专属持械跑图（取前4个完整独立步态，步频干脆不重拍），单手剑/长枪走标准跑图
+        const fistRun = wId === 'fist' ? this._pickReady(['Q_FIST_RUN_01', 'Q_FIST_RUN_02', 'Q_FIST_RUN_03', 'Q_FIST_RUN_04'], null) : null;
+        const hamRun = wId === 'hammer' ? this._pickReady(['Q_HAM_RUN_01', 'Q_HAM_RUN_02', 'Q_HAM_RUN_03', 'Q_HAM_RUN_04'], null) : null;
+        const baseRun = this._pickReady(
+          ['Q_RUN_01', 'Q_RUN_02', 'Q_RUN_03', 'Q_RUN_04'],
           null
         );
+        const runFrames = fistRun || hamRun || baseRun;
         const runCfg = wId === 'fist'
-          ? { div: 2.5, rot: 0.07, sx: 1.03, sy: 0.96 }   // 拳铠：低重心快频疾冲
+          ? { div: 3.0, rot: 0.03, sx: 1.01, sy: 0.99 }   // 拳铠专属持械快频疾冲
           : wId === 'spear'
-          ? { div: 3.0, rot: 0.03, sx: 1.01, sy: 1.00 }   // 长枪：轻盈修长步幅
+          ? { div: 3.6, rot: 0.03, sx: 1.01, sy: 1.00 }   // 长枪步态
           : wId === 'hammer'
-          ? { div: 4.2, rot: 0.05, sx: 1.05, sy: 0.95 }   // 重锤：沉稳重步压地
-          : { div: 3.0, rot: 0.00, sx: 1.00, sy: 1.00 };  // 单手剑：标准潇洒步态
+          ? { div: 4.8, rot: 0.02, sx: 1.02, sy: 0.98 }   // 重锤专属扛锤沉步
+          : { div: 3.6, rot: 0.00, sx: 1.00, sy: 1.00 };  // 单手剑标准潇洒步态
 
         if (Array.isArray(runFrames) && runFrames.length >= 2) {
           const idx = Math.floor(this.world.frameCount / runCfg.div) % runFrames.length;
@@ -955,6 +995,13 @@
 
       // 待机呼吸循环：按当前手持兵器同步切换专属持械架势（拳铠/长枪/重锤/单手剑）
       const breathSy = 1.0 + Math.sin(this.world.frameCount * 0.09) * 0.016;
+
+      // 急停刹车：刚松手还在滑行，用后仰刹住的姿势，彻底停稳才回架势
+      if (Math.abs(p.vx) > 0.6) {
+        const stopK = this._pickReady('Q_STOP_01', null);
+        if (stopK) return { key: stopK, rot: -0.04, sx: 1.02, sy: 0.97 };
+      }
+
       if (wId === 'fist') {
         return { key: this._pickReady('Q_FIST_01', 'Q3_01'), rot: 0, sx: 1.0, sy: breathSy };
       }

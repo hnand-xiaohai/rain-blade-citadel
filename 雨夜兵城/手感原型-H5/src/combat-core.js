@@ -196,6 +196,7 @@
         delayFinisherTimer: 0,
         lastMoveKeyUsed: null,
         squashX: 1, squashY: 1, squashVx: 0, squashVy: 0,
+        landCushionFrames: 0,
         lungeRemain: 0, lungeFrames: 0,
         footstepTimer: 0
       };
@@ -718,6 +719,12 @@
       p.squashY = sy;
       p.squashVx = 0;
       p.squashVy = 0;
+    }
+
+    // 落地屈膝缓冲：固定 9 帧（落地冲击越大越短），比 squash 弹簧的 3 帧
+    // 回弹更能看清“卸力”这一拍，又不会拖慢手感。
+    _landBufferActive() {
+      return (this.player.landCushionFrames || 0) > 0;
     }
 
     _spawnFootSplash(x, y, count, dirX) {
@@ -1739,6 +1746,7 @@
         if (wasAir) {
           const impact = clamp(Math.abs(prevVy) / 16, 0.25, 1.0);
           this._triggerSquash(1 + 0.24 * impact, 1 - 0.22 * impact);
+          p.landCushionFrames = Math.round(11 - 4 * impact);
           this._spawnFootSplash(p.x, p.y, impact > 0.6 ? 6 : 4, 0);
           global.SoundFX.playFootstep(true);
           if (p.state === 'jump') {
@@ -2808,6 +2816,8 @@
       p.squashVy = (p.squashVy + (1 - p.squashY) * 0.34) * 0.62;
       p.squashX += p.squashVx;
       p.squashY += p.squashVy;
+
+      if (p.landCushionFrames > 0) p.landCushionFrames--;
 
       // 镜头水平前瞻防晕：持续朝同方向移动超过 8 帧才缓慢切换前瞻，避免转身拼刀剧烈拉扯
       const moveDir = (this.input.held.right ? 1 : 0) - (this.input.held.left ? 1 : 0);

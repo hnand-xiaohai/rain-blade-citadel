@@ -107,7 +107,7 @@ check('I 键招架进入 parry 状态', () => {
 // —— 6. 招架成功弹反：敌在出招时按 I，敌被打断晕 ——
 check('招架成功判定为弹反并硬直敌人', () => {
   const w = freshWorld();
-  const e = w.spawnEnemy('bamboo_shadow', w.player.x + 1.1);
+  const e = w.spawnEnemy('dagger_thief', w.player.x + 1.1);
   e.state = 'active';
   e.stateFrame = 0;
   e.facing = -1;
@@ -123,9 +123,9 @@ check('招架成功判定为弹反并硬直敌人', () => {
 // —— 7. 迎面出刀自动拼刀 ——
 check('迎面出刀自动拼刀', () => {
   const w = freshWorld();
-  const e = w.spawnEnemy('bamboo_shadow', w.player.x + 1.0);
-  // 敌在起手末段（真·迎面对拼的瞬间）；竹篱黑影 active 只有 4 帧，
-  // 若放在 active 早段，玩家 5 帧前摇还没到判定，敌已经收回去了
+  const e = w.spawnEnemy('dagger_thief', w.player.x + 1.0);
+  // 敌在起手末段（真·迎面对拼的瞬间），若放在 active 早段，
+  // 玩家 5 帧前摇还没到判定，敌已经收回去了
   e.state = 'startup';
   e.stateFrame = e.cfg.startup - 2;
   e.facing = -1;
@@ -181,11 +181,11 @@ check('四把兵器派生招式齐全', () => {
   return '4 兵器 × 4 派生 = 16 招齐全';
 });
 
-// —— 11. 竹篱黑影群狼包抄：多只时副手绕到玩家背后 ——
-check('竹篱黑影群狼包抄绕后', () => {
+// —— 11. 短打影贼群狼包抄：多只时副手绕到玩家背后 ——
+check('短打影贼群狼包抄绕后', () => {
   const w = freshWorld();
-  const a = w.spawnEnemy('bamboo_shadow', w.player.x + 1.2);   // 拿到进攻权的正面怪
-  const b = w.spawnEnemy('bamboo_shadow', w.player.x + 1.5);   // 副手
+  const a = w.spawnEnemy('dagger_thief', w.player.x + 1.2);   // 拿到进攻权的正面怪
+  const b = w.spawnEnemy('dagger_thief', w.player.x + 1.5);   // 副手
   a.hasToken = true;
   w.player.facing = 1;
   let flanked = false;
@@ -198,10 +198,10 @@ check('竹篱黑影群狼包抄绕后', () => {
   return '副手绕后到 x=' + b.x.toFixed(2) + '（玩家 x=' + w.player.x.toFixed(2) + '）';
 });
 
-// —— 12. 竹排影贪刀反撞：正面连砍够次数触发顶盾猛撞 ——
-check('竹排盾影贪刀反撞', () => {
+// —— 12. 铁盾刀客贪刀反撞：正面连砍够次数触发顶盾猛撞 ——
+check('铁盾刀客贪刀反撞', () => {
   const w = freshWorld();
-  const e = w.spawnEnemy('raft_shield', w.player.x + 1.3);
+  const e = w.spawnEnemy('iron_shield', w.player.x + 1.3);
   e.facing = -1;
   e.shieldHits = 99;           // 相当于已经砍了很多刀
   e.hasToken = false;          // 反撞不需要进攻权
@@ -210,22 +210,23 @@ check('竹排盾影贪刀反撞', () => {
     w.tick();
     if (e.counterRush && e.state === 'startup') { rushed = true; break; }
   }
-  assert(rushed, '竹排影应触发顶盾反撞，实际 state=' + e.state + ' counterRush=' + e.counterRush);
+  assert(rushed, '铁盾刀客应触发顶盾反撞，实际 state=' + e.state + ' counterRush=' + e.counterRush);
   return '顶盾反撞已触发（霸体推撞）';
 });
 
-// —— 13. 学声鬼近身瞬移 ——
-check('学声鬼近身墨烟瞬移', () => {
+// —— 13. 机关火鸢低空俯冲 ——
+check('机关火鸢低空俯冲', () => {
   const w = freshWorld();
-  const e = w.spawnEnemy('voice_ghost', w.player.x + 1.0);
-  const startX = e.x;
-  let blinked = false;
+  const e = w.spawnEnemy('fire_kite', w.player.x + 3.0);
+  e.hasToken = true;
+  e.blinkCd = 0;
+  let swooped = false;
   for (let i = 0; i < 60; i++) {
     w.tick();
-    if (Math.abs(e.x - startX) > 4.0) { blinked = true; break; }
+    if (e.state === 'startup' && e.attackKind === 'swoop') { swooped = true; break; }
   }
-  assert(blinked, '学声鬼应瞬移拉开距离，实际 x=' + e.x.toFixed(2) + ' 起点=' + startX.toFixed(2));
-  return '从 ' + startX.toFixed(2) + ' 瞬移到 ' + e.x.toFixed(2);
+  assert(swooped, '机关火鸢应择机低空俯冲，实际 state=' + e.state + ' kind=' + e.attackKind);
+  return '低空俯冲已起飞';
 });
 
 // —— 14. 普通克制 / 噩梦全开 的进攻名额不同 ——
@@ -236,42 +237,48 @@ check('难度分层：噩梦同时进攻名额更多', () => {
   return '普通 ' + FEEL_CONFIG.maxMeleeTokens + ' 只 / 噩梦 ' + FEEL_CONFIG.maxMeleeTokensNightmare + ' 只';
 });
 
-// —— 15. Boss 木槌部位破坏：卡地时打空破甲值触发 4 秒瘫痪 ——
-check('Boss 木槌破甲触发瘫痪', () => {
+// —— 15. 红衣女鬼：弹反长水袖把她拽到身前打出大硬直 ——
+check('弹反长水袖拽至身前', () => {
   const w = freshWorld();
   w.spawnBoss();
   const b = w.boss;
-  b.state = 'stuck'; b.stateFrame = 0;
-  b.malletArmor = 20;
-  w._applyDamageToBoss(30, false);
-  assert(b.malletBroken, '木槌应被打破');
-  assert(b.paralyzeFrames >= 200, '应进入约 4 秒瘫痪，实际 ' + b.paralyzeFrames + ' 帧');
-  return '木槌碎裂，瘫痪 ' + b.paralyzeFrames + ' 帧';
+  b.x = w.player.x + 4.6;
+  b.state = 'sleeve_whip_warn'; b.stateFrame = 22;
+  w.input.press('parry');
+  tickN(w, 2);
+  assert(b.state === 'stun', '弹反长袖后 Boss 应硬直，实际 ' + b.state);
+  assert(Math.abs(b.x - w.player.x) < 2.2, '应被顺着红袖拽到身前，实际距离 ' + Math.abs(b.x - w.player.x).toFixed(2));
+  assert(b.stunDuration >= 40, '应为大硬直，实际 ' + b.stunDuration + ' 帧');
+  return '拽至 ' + Math.abs(b.x - w.player.x).toFixed(2) + ' 身位，硬直 ' + b.stunDuration + ' 帧';
 });
 
-// —— 16. Boss 三裂口潜行换位 ——
-check('Boss 三裂口钻地换位', () => {
-  const w = freshWorld();
-  w.spawnBoss();
-  const b = w.boss;
-  const before = b.x;
-  w._bossBurrow(b);
-  assert(Math.abs(b.x - before) > 2.0, '换位后位置应明显改变，实际 ' + b.x.toFixed(2));
-  return '从 ' + before.toFixed(2) + ' 换位到 ' + b.x.toFixed(2);
-});
-
-// —— 17. Boss 二阶段滚轮会碾过地面 ——
-check('Boss 二阶段滚轮压场', () => {
+// —— 16. 二阶段幽步影舞：闪现贴身，且第 3 段错位 ——
+check('二阶段幽步三连影舞', () => {
   const w = freshWorld();
   w.spawnBoss();
   const b = w.boss;
   b.phase = 2;
-  b.state = 'wheel_roll'; b.stateFrame = 0;
-  b.wheelX = 3.0; b.wheelDir = 1;
-  const x0 = b.wheelX;
-  w.tick();
-  assert(b.wheelX > x0, '滚轮应沿方向推进，实际 ' + b.wheelX);
-  return '滚轮从 ' + x0 + ' 推进到 ' + b.wheelX.toFixed(2);
+  const before = b.x;
+  b.shadowStep = 1;
+  w._startBossShadowStep(b);
+  assert(b.state === 'shadow_dance_warn', '应进入影舞起手，实际 ' + b.state);
+  assert(Math.abs(b.x - before) > 1.0, '应闪现换位，位移仅 ' + Math.abs(b.x - before).toFixed(2));
+  assert(Math.abs(b.x - w.player.x) < 4.0, '应闪到玩家近身，实际 ' + Math.abs(b.x - w.player.x).toFixed(2));
+  return '从 ' + before.toFixed(2) + ' 闪现至 ' + b.x.toFixed(2);
+});
+
+// —— 17. 二阶段满堂红袖阵：升空并落袖阵区域 ——
+check('二阶段满堂红袖阵', () => {
+  const w = freshWorld();
+  w.spawnBoss();
+  const b = w.boss;
+  b.phase = 2;
+  b.state = 'sleeve_array'; b.stateFrame = 0; b.arrayBeat = 0;
+  const y0 = b.y;
+  for (let i = 0; i < 90; i++) w.tick();
+  assert(b.y > y0 + 1.0, '应升空布阵，实际 y=' + b.y.toFixed(2));
+  assert(w.hazards.some(h => h.kind === 'sleeve_zone'), '应落下袖阵区域');
+  return '升空至 y=' + b.y.toFixed(2) + '，落下 ' + b.arrayBeat + ' 道袖阵';
 });
 
 // —— 输出 ——
