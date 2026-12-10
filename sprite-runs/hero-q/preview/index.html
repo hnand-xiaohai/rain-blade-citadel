@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>雨夜兵城 · hero-q · sprite-gen 序列帧预览</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 28px 64px; font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+         background:#f5f4f0; color:#24242a; }
+  h1 { font-size:20px; font-weight:600; margin:0 0 4px; letter-spacing:.02em; }
+  .sub { color:#6d6d78; font-size:13px; margin-bottom:26px; }
+  h2 { font-size:14px; font-weight:600; margin:32px 0 12px; color:#3a3a44; }
+  .row { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; }
+  .card { background:#fff; border:1px solid #e2e1dc; border-radius:10px; padding:14px;
+           box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .card header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+  .tag { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#8a8a94; }
+  .name { font-size:14px; font-weight:600; }
+  .stage { width:320px; height:320px; border-radius:8px; overflow:hidden; display:grid;
+            place-items:center; position:relative; background:#fff; }
+  .stage.checker { background-image:
+      linear-gradient(45deg,#e6e5e0 25%,transparent 25%),
+      linear-gradient(-45deg,#e6e5e0 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#e6e5e0 75%),
+      linear-gradient(-45deg,transparent 75%,#e6e5e0 75%);
+      background-size:20px 20px; background-position:0 0,0 10px,10px -10px,-10px 0; }
+  .stage.dark { background:#1c1c22; }
+  .stage img { width:320px; height:320px; object-fit:contain; }
+  .controls { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:#55555f; flex-wrap:wrap; }
+  button { font:inherit; font-size:12px; padding:4px 10px; border-radius:6px; border:1px solid #d6d5cf;
+            background:#fbfbf9; color:#2c2c34; cursor:pointer; }
+  button:hover { background:#f0efe9; }
+  button.on { background:#2c2c34; color:#fff; border-color:#2c2c34; }
+  input[type=range] { width:96px; }
+  .frames { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; max-width:360px; }
+  .frames img { width:52px; height:52px; object-fit:contain; cursor:pointer; border-radius:5px;
+                 border:1px solid #e2e1dc; background:#faf9f6; }
+  .frames img.sel { outline:2px solid #2c2c34; outline-offset:1px; }
+  .wide { width:min(100%,1100px); }
+  .wide img { width:100%; height:auto; display:block; border-radius:8px; }
+  .metrics { font-size:12px; color:#55555f; line-height:1.7; }
+  .metrics b { color:#24242a; font-weight:600; }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12px; background:#ecebe5; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<h1>雨夜兵城 · hero-q · sprite-gen 序列帧</h1>
+<div class="sub">cell 320×320 · 状态 2 · 总帧 8 · 抠像 #00FFFF</div>
+
+<h2>动作播放</h2>
+<div class="row" id="players"></div>
+
+<h2>整表与对比</h2>
+<div class="row"><div class="card wide">
+  <header><span class="name">运行时整表 sprite-sheet-alpha.png</span><span class="tag">atlas</span></header>
+  <img src="../sprite-sheet-alpha.png" alt="atlas">
+</div></div>
+<div class="row" style="margin-top:18px"><div class="card wide"><header><span class="name">idle：游戏现有（上） vs sprite-gen 新生成（下）</span><span class="tag">compare</span></header><img src="compare-idle.png" alt="compare idle"></div></div><div class="row" style="margin-top:18px"><div class="card wide"><header><span class="name">attack：游戏现有（上） vs sprite-gen 新生成（下）</span><span class="tag">compare</span></header><img src="compare-attack.png" alt="compare attack"></div></div>
+
+<h2>QA</h2>
+<div class="card" style="max-width:720px"><div class="metrics"><div><b>idle</b> — 帧 4/4 · motion 0.041 · dHash 0.938–0.000</div><div><b>attack</b> — 帧 4/4 · motion 0.056 · dHash 0.875–0.000</div><div style='margin-top:6px'>failed_states: <code>[]</code> · errors: <code>0</code></div></div></div>
+
+<script>
+const STATES = [{"key": "idle", "label": "idle  ·  循环", "fps": 4, "loop": true, "count": 4, "base": "../frames/idle", "files": ["frame-0.png", "frame-1.png", "frame-2.png", "frame-3.png"]}, {"key": "attack", "label": "attack  ·  一次性", "fps": 8, "loop": false, "count": 4, "base": "../frames/attack", "files": ["frame-0.png", "frame-1.png", "frame-2.png", "frame-3.png"]}];
+
+function player(spec) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <header><span class="name">${spec.label}</span><span class="tag">${spec.count} frames</span></header>
+    <div class="stage checker"><img alt="${spec.key}" src="${spec.base}/${spec.files[0]}"></div>
+    <div class="controls">
+      <button class="play">▶ 播放</button>
+      <button class="bg on" data-bg="checker">棋盘</button>
+      <button class="bg" data-bg="light">白</button>
+      <button class="bg" data-bg="dark">黑</button>
+      <label>fps <input type="range" min="1" max="24" step="1" value="${spec.fps}"><span class="fpsv">${spec.fps}</span></label>
+    </div>
+    <div class="frames"></div>`;
+  const img = card.querySelector(".stage img");
+  const stage = card.querySelector(".stage");
+  const playBtn = card.querySelector(".play");
+  const fpsInput = card.querySelector("input[type=range]");
+  const fpsVal = card.querySelector(".fpsv");
+  const framesBox = card.querySelector(".frames");
+  const thumbs = [];
+  for (let i = 0; i < spec.files.length; i++) {
+    const t = document.createElement("img");
+    t.src = `${spec.base}/${spec.files[i]}`;
+    t.title = `frame ${i}`;
+    t.onclick = () => { stop(); show(i); };
+    framesBox.appendChild(t);
+    thumbs.push(t);
+  }
+  let i = 0, timer = null;
+  function show(n) {
+    i = n;
+    img.src = `${spec.base}/${spec.files[i]}`;
+    thumbs.forEach((t, k) => t.classList.toggle("sel", k === i));
+  }
+  function tick() {
+    if (!spec.loop && i >= spec.files.length - 1) { stop(); return; }
+    show((i + 1) % spec.files.length);
+  }
+  function start() {
+    if (timer) return;
+    if (!spec.loop && i >= spec.files.length - 1) show(0);
+    playBtn.textContent = "⏸ 暂停"; playBtn.classList.add("on");
+    timer = setInterval(tick, 1000 / Number(fpsInput.value));
+  }
+  function stop() {
+    clearInterval(timer); timer = null;
+    playBtn.textContent = "▶ 播放"; playBtn.classList.remove("on");
+  }
+  playBtn.onclick = () => (timer ? stop() : start());
+  fpsInput.oninput = () => { fpsVal.textContent = fpsInput.value; if (timer) { stop(); start(); } };
+  card.querySelectorAll(".bg").forEach(btn => {
+    btn.onclick = () => {
+      card.querySelectorAll(".bg").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      stage.className = "stage " + btn.dataset.bg;
+    };
+  });
+  show(0);
+  return card;
+}
+
+const host = document.getElementById("players");
+STATES.forEach(s => host.appendChild(player(s)));
+</script>
+</body>
+</html>

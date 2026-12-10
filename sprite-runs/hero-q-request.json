@@ -1,0 +1,16 @@
+{
+  "states": {
+    "idle": {
+      "frames": 4,
+      "fps": 4,
+      "loop": true,
+      "action": "subtle breathing idle: shoulders rise and fall, red hair ribbon sways gently, feet planted on the same ground line"
+    },
+    "attack": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "action": "one-handed sword attack from a side view: windup drawing the sword back, step-in diagonal slash, full extension follow-through, recovery to ready stance; feet stay on the same ground line, no detached slash effects, no speed lines"
+    }
+  }
+}

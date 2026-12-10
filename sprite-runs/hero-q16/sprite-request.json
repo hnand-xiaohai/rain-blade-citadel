@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "kind": "sprite-gen-request",
+  "engine": "component-row",
+  "character": {
+    "id": "hero-q16",
+    "description": "Q-version wuxia swordsman boy, 2.5 heads tall, black hair in a topknot with a long red ribbon, dark mineral-blue (shiqing) hanfu robe with a red waist sash, black short cloak, black boots, holding a single-handed straight sword in his right hand, ink-wash painted illustration with clean line art",
+    "base_image": "base-source.png"
+  },
+  "cell": {
+    "shape": "square",
+    "width": 320,
+    "height": 320,
+    "safe_margin_x": 30,
+    "safe_margin_y": 30,
+    "size": 320,
+    "safe_margin": 30
+  },
+  "chroma_key": {
+    "name": "cyan",
+    "hex": "#00FFFF",
+    "rgb": [
+      0,
+      255,
+      255
+    ],
+    "selection": "auto",
+    "score": 212.62,
+    "min_subject_distance": 189.04,
+    "background": {
+      "mode": "transparent",
+      "opaque_border_fraction": 0.0,
+      "subject_pixels": 8386
+    },
+    "candidates": [
+      {
+        "name": "magenta",
+        "hex": "#FF00FF",
+        "score": 207.22,
+        "min_subject_distance": 196.42,
+        "clears_erase_radius": true
+      },
+      {
+        "name": "green",
+        "hex": "#00FF00",
+        "score": 206.53,
+        "min_subject_distance": 204.3,
+        "clears_erase_radius": true
+      },
+      {
+        "name": "cyan",
+        "hex": "#00FFFF",
+        "score": 212.62,
+        "min_subject_distance": 189.04,
+        "clears_erase_radius": true
+      },
+      {
+        "name": "blue",
+        "hex": "#004DFF",
+        "score": 156.63,
+        "min_subject_distance": 151.84,
+        "clears_erase_radius": true
+      }
+    ],
+    "selection_reason": "highest 1st-percentile subject distance among the 4 candidate(s) clearing the 96 erase radius"
+  },
+  "states": {
+    "attack": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "action": "one-handed sword attack from a side view in eight readable beats: 1 settle into stance, 2 anticipation drawing the sword back low, 3 weight shifts onto the back leg as the blade starts up, 4 sword raised overhead with the body coiled, 5 explosive step-in diagonal slash, 6 full extension with the blade thrust forward, 7 recovery pulling the blade back, 8 return to the ready stance. Feet stay on the same ground line, no detached slash effects, no speed lines, no motion blur"
+    }
+  },
+  "style": "Chinese ink-wash (shuimo) fantasy illustration, cel-shaded chibi anime proportions, muted mineral-blue palette, crisp dark outlines, soft rice-paper texture",
+  "layout": "taxonomy/v1",
+  "chroma": {
+    "mode": "rgb",
+    "unmix_reach": 4,
+    "spill_max_fraction": 0.005
+  }
+}

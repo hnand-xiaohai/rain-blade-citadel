@@ -1,0 +1,194 @@
+{
+  "ok": true,
+  "engine": "component-row",
+  "engine_revision": "fc4a3c95901d",
+  "extract_args": {},
+  "run_dir": "D:\\game\\sprite-runs\\hero-q",
+  "cell": {
+    "shape": "square",
+    "width": 320,
+    "height": 320,
+    "safe_margin_x": 30,
+    "safe_margin_y": 30,
+    "size": 320,
+    "safe_margin": 30
+  },
+  "chroma_key": {
+    "name": "cyan",
+    "hex": "#00FFFF",
+    "rgb": [
+      0,
+      255,
+      255
+    ],
+    "selection": "auto",
+    "score": 212.62,
+    "min_subject_distance": 189.04,
+    "background": {
+      "mode": "transparent",
+      "opaque_border_fraction": 0.0,
+      "subject_pixels": 8386
+    },
+    "candidates": [
+      {
+        "name": "magenta",
+        "hex": "#FF00FF",
+        "score": 207.22,
+        "min_subject_distance": 196.42,
+        "clears_erase_radius": true
+      },
+      {
+        "name": "green",
+        "hex": "#00FF00",
+        "score": 206.53,
+        "min_subject_distance": 204.3,
+        "clears_erase_radius": true
+      },
+      {
+        "name": "cyan",
+        "hex": "#00FFFF",
+        "score": 212.62,
+        "min_subject_distance": 189.04,
+        "clears_erase_radius": true
+      },
+      {
+        "name": "blue",
+        "hex": "#004DFF",
+        "score": 156.63,
+        "min_subject_distance": 151.84,
+        "clears_erase_radius": true
+      }
+    ],
+    "selection_reason": "highest 1st-percentile subject distance among the 4 candidate(s) clearing the 96 erase radius"
+  },
+  "rows": [
+    {
+      "state": "idle",
+      "frames": 4,
+      "method": "components",
+      "files": [
+        "frames/idle/frame-0.png",
+        "frames/idle/frame-1.png",
+        "frames/idle/frame-2.png",
+        "frames/idle/frame-3.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 22987,
+          "bbox": [
+            56,
+            39,
+            273,
+            290
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 23105,
+          "bbox": [
+            53,
+            35,
+            269,
+            290
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 23713,
+          "bbox": [
+            47,
+            30,
+            267,
+            290
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 22775,
+          "bbox": [
+            57,
+            40,
+            272,
+            290
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "fc4a3c95901d"
+    },
+    {
+      "state": "attack",
+      "frames": 4,
+      "method": "components",
+      "files": [
+        "frames/attack/frame-0.png",
+        "frames/attack/frame-1.png",
+        "frames/attack/frame-2.png",
+        "frames/attack/frame-3.png"
+      ],
+      "frame_records": [
+        {
+          "index": 0,
+          "nontransparent_pixels": 17397,
+          "bbox": [
+            67,
+            72,
+            226,
+            290
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "nontransparent_pixels": 20210,
+          "bbox": [
+            60,
+            79,
+            240,
+            290
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "nontransparent_pixels": 18600,
+          "bbox": [
+            73,
+            83,
+            290,
+            290
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "nontransparent_pixels": 16772,
+          "bbox": [
+            78,
+            74,
+            239,
+            290
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ],
+      "ok": true,
+      "engine_revision": "fc4a3c95901d"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

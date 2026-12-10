@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "engine": "component-row",
+  "kind": "sprite-gen-inspect-report",
+  "run_dir": "D:\\game\\sprite-runs\\hero-q",
+  "states": [
+    "idle",
+    "attack"
+  ],
+  "thresholds": {
+    "histogram_min": 0.0,
+    "dhash_min": 0.55,
+    "motion_min": 0.01
+  },
+  "rows": [
+    {
+      "state": "idle",
+      "source": "frames",
+      "expected_frames": 4,
+      "found_frames": 4,
+      "natural_pose_count": 4,
+      "frame_files": [
+        "frames/idle/frame-0.png",
+        "frames/idle/frame-1.png",
+        "frames/idle/frame-2.png",
+        "frames/idle/frame-3.png"
+      ],
+      "metrics": {
+        "histogram_intersection": {
+          "min": 0.9705602370852995,
+          "mean": 0.9779568334979403
+        },
+        "dhash_similarity": {
+          "min": 0.9375,
+          "mean": 0.953125
+        },
+        "motion_presence": 0.04121939465890523,
+        "centroid_sigma": {
+          "x": 1.4402549406797722,
+          "y": 3.116898519401214
+        }
+      },
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "state": "attack",
+      "source": "frames",
+      "expected_frames": 4,
+      "found_frames": 4,
+      "natural_pose_count": 4,
+      "frame_files": [
+        "frames/attack/frame-0.png",
+        "frames/attack/frame-1.png",
+        "frames/attack/frame-2.png",
+        "frames/attack/frame-3.png"
+      ],
+      "metrics": {
+        "histogram_intersection": {
+          "min": 0.9440108623590139,
+          "mean": 0.9626130433097811
+        },
+        "dhash_similarity": {
+          "min": 0.875,
+          "mean": 0.9166666666666666
+        },
+        "motion_presence": 0.05624250025531046,
+        "centroid_sigma": {
+          "x": 4.736656050636891,
+          "y": 1.61515872015972
+        }
+      },
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "errors": [],
+  "failed_states": [],
+  "warnings": []
+}

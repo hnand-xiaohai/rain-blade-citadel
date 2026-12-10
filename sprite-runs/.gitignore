@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.sg-rwlock
+.sprite-gen.lock
+'.sg-staging/

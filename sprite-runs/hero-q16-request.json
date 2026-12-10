@@ -1,0 +1,10 @@
+{
+  "states": {
+    "attack": {
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "action": "one-handed sword attack from a side view in eight readable beats: 1 settle into stance, 2 anticipation drawing the sword back low, 3 weight shifts onto the back leg as the blade starts up, 4 sword raised overhead with the body coiled, 5 explosive step-in diagonal slash, 6 full extension with the blade thrust forward, 7 recovery pulling the blade back, 8 return to the ready stance. Feet stay on the same ground line, no detached slash effects, no speed lines, no motion blur"
+    }
+  }
+}

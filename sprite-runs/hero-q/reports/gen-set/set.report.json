@@ -1,0 +1,50 @@
+{
+  "kind": "sprite-gen-gen-set-report",
+  "run_dir": "D:\\game\\sprite-runs\\hero-q",
+  "states": [
+    "idle",
+    "attack"
+  ],
+  "ok": 2,
+  "all_ok": true,
+  "failed": [],
+  "not_started": [],
+  "errors": [],
+  "provider_submitted": true,
+  "items": [
+    {
+      "state": "idle",
+      "out": "D:\\game\\sprite-runs\\hero-q\\raw\\idle.png",
+      "report": "D:\\game\\sprite-runs\\hero-q\\reports\\gen-set\\idle.json",
+      "motion_quality": "unverified",
+      "refs": [
+        "D:\\game\\sprite-runs\\hero-q\\base-source.png",
+        "D:\\game\\sprite-runs\\hero-q\\references\\layout-guides\\idle.png"
+      ],
+      "provider_submitted": true,
+      "provider": "codex",
+      "provider_resolved_from": "explicit",
+      "auth_source": "codex-login",
+      "elapsed_seconds": 82.1,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "state": "attack",
+      "out": "D:\\game\\sprite-runs\\hero-q\\raw\\attack.png",
+      "report": "D:\\game\\sprite-runs\\hero-q\\reports\\gen-set\\attack.json",
+      "motion_quality": "unverified",
+      "refs": [
+        "D:\\game\\sprite-runs\\hero-q\\base-source.png",
+        "D:\\game\\sprite-runs\\hero-q\\references\\layout-guides\\attack.png"
+      ],
+      "provider_submitted": true,
+      "provider": "codex",
+      "provider_resolved_from": "explicit",
+      "auth_source": "codex-login",
+      "elapsed_seconds": 75.5,
+      "ok": true,
+      "errors": []
+    }
+  ]
+}

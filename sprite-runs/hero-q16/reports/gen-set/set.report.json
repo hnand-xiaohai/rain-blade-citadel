@@ -1,0 +1,46 @@
+{
+  "kind": "sprite-gen-gen-set-report",
+  "run_dir": "D:\\game\\sprite-runs\\hero-q16",
+  "states": [
+    "attack"
+  ],
+  "ok": 0,
+  "all_ok": false,
+  "failed": [
+    "attack"
+  ],
+  "not_started": [],
+  "errors": [
+    {
+      "state": "attack",
+      "code": "provider-usage-limit",
+      "retryable": false,
+      "message": "codex-gen: codex exec exited 1\nYou’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 11th, 2026 1:08 AM.\nReading prompt from stdin...\nWARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`."
+    }
+  ],
+  "provider_submitted": true,
+  "items": [
+    {
+      "state": "attack",
+      "out": "D:\\game\\sprite-runs\\hero-q16\\raw\\attack.png",
+      "report": "D:\\game\\sprite-runs\\hero-q16\\reports\\gen-set\\attack.json",
+      "motion_quality": "unverified",
+      "refs": [
+        "D:\\game\\sprite-runs\\hero-q16\\base-source.png",
+        "D:\\game\\sprite-runs\\hero-q16\\references\\layout-guides\\attack.png"
+      ],
+      "provider_submitted": true,
+      "ok": false,
+      "error": "gen exited 1; - To review requests yourself, run this turn from the TUI. | - To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`. | - To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`. — the row and its report were removed",
+      "errors": [
+        {
+          "state": "attack",
+          "code": "provider-usage-limit",
+          "retryable": false,
+          "message": "codex-gen: codex exec exited 1\nYou’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 11th, 2026 1:08 AM.\nReading prompt from stdin...\nWARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`."
+        }
+      ],
+      "elapsed_seconds": 109.0
+    }
+  ]
+}
