@@ -142,6 +142,7 @@
     btnModeChapter.classList.remove('active');
     btnModeSandbox.classList.add('active');
     debugPanel.classList.remove('hidden');
+    fitStage();
     world.startMode('sandbox');
   }
 
@@ -398,6 +399,7 @@
     if (e.code === 'Tab') {
       e.preventDefault();
       debugPanel.classList.toggle('hidden');
+      fitStage();
       return;
     }
     const action = KEY_MAP[e.code];
@@ -477,14 +479,40 @@
 
   function updateStick(e) {
     const rect = stickZone.getBoundingClientRect();
-    const dx = Math.max(-36, Math.min(36, e.clientX - (rect.left + rect.width / 2)));
-    const dy = Math.max(-36, Math.min(36, e.clientY - (rect.top + rect.height / 2)));
+    const scaleX = rect.width / 124 || 1;
+    const scaleY = rect.height / 124 || 1;
+    const dx = Math.max(-36, Math.min(36, (e.clientX - (rect.left + rect.width / 2)) / scaleX));
+    const dy = Math.max(-36, Math.min(36, (e.clientY - (rect.top + rect.height / 2)) / scaleY));
     stickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
     world.input.held.left = dx < -11;
     world.input.held.right = dx > 11;
     world.input.held.up = dy < -18;
     world.input.held.down = dy > 18;
   }
+
+  // ==========================================
+  // 5.5 舞台 1280x720 等比自适应缩放（解决手机横屏/矮视口 UI 裁切）
+  // ==========================================
+  const stageWrapEl = document.getElementById('stage-wrap');
+  const stageEl = document.getElementById('stage');
+
+  function fitStage() {
+    if (!stageWrapEl || !stageEl) return;
+    const cs = getComputedStyle(stageWrapEl);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const debugW = debugPanel && !debugPanel.classList.contains('hidden') ? debugPanel.offsetWidth + 10 : 0;
+    const availW = Math.max(100, stageWrapEl.clientWidth - padX - debugW);
+    const availH = Math.max(100, stageWrapEl.clientHeight - padY);
+    const scale = Math.min(availW / 1280, availH / 720);
+    stageEl.style.transform = `scale(${scale})`;
+    stageEl.style.margin = `${-(720 * (1 - scale)) / 2}px ${-(1280 * (1 - scale)) / 2}px`;
+  }
+
+  window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', () => setTimeout(fitStage, 120));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
+  fitStage();
 
   // ==========================================
   // 6. 局内三选一、复活与抖音高光结算面板同步
@@ -670,8 +698,8 @@
   // ==========================================
   // 7. 调试面板绑定
   // ==========================================
-  document.getElementById('btnToggleDebug').addEventListener('click', () => debugPanel.classList.toggle('hidden'));
-  document.getElementById('btnCloseDebug').addEventListener('click', () => debugPanel.classList.add('hidden'));
+  document.getElementById('btnToggleDebug').addEventListener('click', () => { debugPanel.classList.toggle('hidden'); fitStage(); });
+  document.getElementById('btnCloseDebug').addEventListener('click', () => { debugPanel.classList.add('hidden'); fitStage(); });
   document.getElementById('chkQuickAssist').addEventListener('change', e => { FEEL_CONFIG.assistCombo = e.target.checked; });
   document.getElementById('chkQuickHitbox').addEventListener('change', e => { FEEL_CONFIG.showHitboxes = e.target.checked; });
   document.getElementById('chkGodMode').addEventListener('change', e => { FEEL_CONFIG.godMode = e.target.checked; });
