@@ -1,0 +1,349 @@
+{
+  "version": 2,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "1f04f1c3-34f9-46eb-a91b-7b1e8b8ded22",
+      "type": "image",
+      "position": {
+        "x": 1560,
+        "y": 96
+      },
+      "data": {
+        "prompt": "A single full-body character sprite on a fully transparent background, game animation keyframe, 2D hand-drawn anime martial-arts style matching the reference exactly.\n\nCharacter: young wandering swordsman, black hair tied in a high ponytail with two bright crimson-red ribbons streaming upward behind him, cloth mask covering the lower face showing only sharp white eyes, pale grey-white crossed-collar training robe with dark navy trim, dark navy baggy trousers, cloth leg wraps, black boots, dark forearm bracers. He holds a single straight Chinese sword with brass-copper guard.\n\nPose: RISING LAUNCHER UPPERCUT SLASH — deep crouch exploded into an upward swing, weight driving from the back leg, torso twisted and leaning slightly back, the sword whipped in a fast arc from low-right up to high-right finishing with the blade tip pointing steeply up and to the right at about 75 degrees above horizontal, trailing a soft pale ink crescent arc. Front foot lifting slightly off the ground with the launch. Facing RIGHT in strict side view.\n\nUniform canvas, whole body fully visible with margin on all sides, no ground shadow, no floor, no text, no frame, no border, no background elements whatsoever.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [
+          {
+            "type": "library",
+            "assetId": "c7084996-08d8-4c89-8bff-36ed4f273329"
+          },
+          {
+            "type": "library",
+            "assetId": "999bd28c-93dc-4f5e-ad3b-2e8dc4bea2ed"
+          }
+        ],
+        "assetId": "0c32fef4-049b-4360-8f6b-52ec4a07c685"
+      },
+      "title": "主角 · 撩云上挑姿 (已接入 ✓)",
+      "description": "已归一化到 724×724、脚底锚点 595，接入 action-data.js 的 launcher.strikeSprite 与 renderer.js 的 SPRITE_KEYS。待补齐：招架架剑姿、受击退步姿、跳涧影四足、学声鬼飘行、竹篱黑影行走。"
+    },
+    {
+      "id": "parry_node",
+      "type": "image",
+      "position": {
+        "x": 2120,
+        "y": 96
+      },
+      "data": {
+        "prompt": "A single full-body character sprite on a fully transparent background, game animation keyframe, 2D hand-drawn anime martial-arts style matching the reference exactly.\n\nCharacter: young wandering swordsman, black hair tied in a high ponytail with two bright crimson-red ribbons streaming upward behind him, cloth mask covering the lower face showing only sharp white eyes, pale grey-white crossed-collar training robe with dark navy trim, dark navy baggy trousers, cloth leg wraps, black boots, dark forearm bracers. He holds a single straight Chinese sword with brass-copper guard.\n\nPose: PARRY / GUARDING BRACE — braced defensive stance, knees bent and weight sunk low, torso turned slightly toward the viewer, both hands gripping the sword hilt as the blade is held VERTICALLY in front of the chest and face like a shield, blade edge facing the enemy, the pommel pulled in tight to the body. Shoulders hunched into the guard, head lowered behind the blade. Tense, compact, ready to deflect. Facing RIGHT in strict side view.\n\nUniform canvas, whole body fully visible with margin on all sides, no ground shadow, no floor, no text, no frame, no border, no background elements whatsoever.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [
+          {
+            "assetId": "c7084996-08d8-4c89-8bff-36ed4f273329",
+            "type": "library"
+          },
+          {
+            "assetId": "999bd28c-93dc-4f5e-ad3b-2e8dc4bea2ed",
+            "type": "library"
+          }
+        ],
+        "assetId": "ff85112b-38ff-40c1-8ff4-0396f896864b"
+      },
+      "title": "主角 · 招架架剑姿"
+    },
+    {
+      "id": "image-13ffbe0f",
+      "type": "image",
+      "position": {
+        "x": 2680,
+        "y": 96
+      },
+      "data": {
+        "prompt": "A single full-body character sprite on a fully transparent background, game animation keyframe, 2D hand-drawn anime martial-arts style matching the reference exactly.\n\nCharacter: young wandering swordsman, black hair tied in a high ponytail with two bright crimson-red ribbons, cloth mask covering the lower face showing only sharp white eyes, pale grey-white crossed-collar training robe with dark navy trim, dark navy baggy trousers, cloth leg wraps, black boots, dark forearm bracers. He holds a single straight Chinese sword with brass-copper guard.\n\nPose: HIT REACTION — REELING BACKWARD. Struck square in the chest and recoiling, torso arched back and twisted away, head snapped back with the ponytail and red ribbons flying forward past his shoulder from the sudden momentum. One foot skids back behind him taking the impact, the other leg buckling, both arms thrown out and down with the sword trailing loosely from one hand pointing down and back, blade nearly dragging. Off-balance, weight on the back heel, about to stumble. Facing RIGHT in strict side view.\n\nUniform canvas, whole body fully visible with margin on all sides, no ground shadow, no floor, no text, no frame, no border, no background elements whatsoever.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [
+          {
+            "assetId": "c7084996-08d8-4c89-8bff-36ed4f273329",
+            "type": "library"
+          },
+          {
+            "assetId": "999bd28c-93dc-4f5e-ad3b-2e8dc4bea2ed",
+            "type": "library"
+          }
+        ],
+        "assetId": "88d8ec89-ccc9-466f-ab97-37606af2d407"
+      },
+      "title": "主角 · 受击退步姿"
+    },
+    {
+      "id": "image-8b7786a3",
+      "type": "image",
+      "position": {
+        "x": 3240,
+        "y": 96
+      },
+      "data": {
+        "prompt": "A single full-body creature sprite on a fully transparent background, game animation keyframe, 2D hand-drawn anime ink-wash style matching the reference exactly.\n\nCreature: ink-black shadow beast, a lean predatory humanoid silhouette made of dripping black ink with ragged smoke-like edges streaming off its body, glowing narrow white slit eyes, no visible mouth, elongated clawed limbs with long thin fingers. Rendering exactly like the reference: solid near-black body, cool blue-grey rim light along the edges, loose calligraphic ink spatter trails.\n\nPose: QUADRUPED POUNCE / KNEELING CROUCH — the beast has dropped onto all fours like a hunting cat about to spring, both front clawed hands planted on the ground ahead of it, rear legs coiled under the hips, spine curved low and leaning forward, head low and pushed forward with both white eyes locked ahead, shoulders hunched high, long arms taut. Compact and low to the ground, clearly wider than it is tall. Facing RIGHT in strict side view.\n\nUniform canvas, whole body fully visible with margin on all sides, no ground shadow, no floor, no text, no frame, no border, no background elements whatsoever.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [
+          {
+            "assetId": "c22be1c0-3f0f-4599-9560-89ef735ec3e1",
+            "type": "library"
+          }
+        ],
+        "assetId": "5af7a8f2-3500-4f7a-b454-e8bcc1c2248f"
+      },
+      "title": "跳涧影 · 四足扑击姿"
+    },
+    {
+      "id": "image-91f5b377",
+      "type": "image",
+      "position": {
+        "x": 3800,
+        "y": 96
+      },
+      "data": {
+        "prompt": "A single full-body creature sprite on a fully transparent background, game animation keyframe, 2D hand-drawn anime ink-wash style matching the reference exactly.\n\nCreature: ink-black shadow beast, a lean humanoid silhouette made of dripping black ink with ragged smoke-like edges streaming off its body, glowing narrow white slit eyes, no visible mouth, long thin clawed fingers. Rendering exactly like the reference: solid near-black body, cool blue-grey rim light along the edges, loose calligraphic ink spatter trails.\n\nPose: DRIFTING FLOAT — hovering just above the ground, NOT standing. Body hangs upright but slack and weightless, legs dangling straight down with toes pointed loosely, feet clearly off any surface. Both long arms drift slightly out and away from the torso, elbows soft, clawed fingers spread and limp. The lower body dissolves into a trailing wisp of dripping ink and smoke with no feet resolved at the bottom, fading out. Head tilted slightly to one side, eyes glowing. Facing RIGHT in strict side view.\n\nUniform canvas, whole body fully visible with margin on all sides, no ground shadow, no floor, no text, no frame, no border, no background elements whatsoever.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [
+          {
+            "assetId": "c22be1c0-3f0f-4599-9560-89ef735ec3e1",
+            "type": "library"
+          }
+        ],
+        "assetId": "1fcbeff3-14f0-49cf-ac1c-0436a7c1fde9"
+      },
+      "title": "学声鬼 · 飘行姿"
+    },
+    {
+      "id": "image-24c3b323",
+      "type": "image",
+      "position": {
+        "x": 4360,
+        "y": 96
+      },
+      "data": {
+        "prompt": "A single full-body creature sprite on a fully transparent background, game animation keyframe, 2D hand-drawn anime ink-wash style matching the reference exactly.\n\nCreature: ink-black shadow beast, a lean predatory humanoid silhouette made of dripping black ink with ragged smoke-like edges streaming off its body, glowing narrow white slit eyes, no visible mouth, elongated clawed limbs with long thin fingers. Rendering exactly like the reference: solid near-black body, cool blue-grey rim light along the edges, loose calligraphic ink spatter trails.\n\nPose: MID-STRIDE STALKING WALK — caught mid-step creeping forward in a low prowl, one leg swung forward with the front foot just landing heel-first, the other leg trailing behind bent at the knee and pushing off, torso leaned forward over the lead hip, spine curved, both arms hanging loose and swinging opposite the legs with clawed fingers splayed and a clawed hand reaching slightly ahead. Head lowered and jutting forward, shoulders rolled forward, the whole silhouette stretched in stride. Facing RIGHT in strict side view.\n\nUniform canvas, whole body fully visible with margin on all sides, no ground shadow, no floor, no text, no frame, no border, no background elements whatsoever.",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "1:1"
+        },
+        "images": [
+          {
+            "assetId": "c22be1c0-3f0f-4599-9560-89ef735ec3e1",
+            "type": "library"
+          }
+        ],
+        "assetId": "4010aecc-430e-41f2-bf3c-b725f1f524e4"
+      },
+      "title": "竹篱黑影 · 行走姿"
+    },
+    {
+      "id": "asset-2386780c",
+      "type": "asset",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "assetId": "f0bce8f2-0c3f-4a1b-ac78-87dd0add9f27",
+        "mediaType": "image"
+      },
+      "title": "主角最终定稿 · 石青水墨少年侠客（参考基准）",
+      "description": "四张序列帧图集的统一垫图锚点，按提示词文档要求作为参考图。"
+    },
+    {
+      "id": "asset-2e4aea8c",
+      "type": "asset",
+      "position": {
+        "x": 0,
+        "y": 300
+      },
+      "data": {
+        "assetId": "5541efc2-5ae6-4ba9-8089-ff0e289c4e8c",
+        "mediaType": "image"
+      },
+      "title": "主角定稿图 · Q版水墨少年侠客（旧版，麻布背心）",
+      "description": "与石青版同为定稿，但服装为麻布背心；文档指定用石青版。"
+    },
+    {
+      "id": "image-78247acb",
+      "type": "image",
+      "position": {
+        "x": 0,
+        "y": 700
+      },
+      "data": {
+        "prompt": "2D横版动作游戏角色序列帧图集，3列2行共6个独立动作，纯白色干净背景，无网格线无文字。严格保持参考图的2.5头身Q版写意水墨少年侠客形象：奶凶大眼、蓬松高丸子头、两根飘逸朱砂红发带、石青靖蓝云纹交领短袍、月白内袖、暗墨半肩短披风、朱砂红腰带、墨黑束口武裤与黑布靴。全部朝向右方，人物脚底高度大致对齐，彼此留足空白不重叠：第一行依次为【1.微蹲持剑待机呼吸姿】【2.前倾疾跑左脚跨出（披风与红发带水平向后拉直）】【3.前倾疾跑右脚蹬地】；第二行依次为【4.腾空轻功起跳缩腿姿】【5.团身前滚翻低空冲刺闪避】【6.压低重心贴地滑步燕子抄水闪避】。保持软笔写意水墨笔触，16:9。",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "16:9"
+        },
+        "images": [
+          {
+            "assetId": "f0bce8f2-0c3f-4a1b-ac78-87dd0add9f27",
+            "type": "library"
+          }
+        ],
+        "assetId": "869a544d-2cc6-4618-a1ad-bf22297e43f5"
+      },
+      "title": "定稿图集1 · 移动+跳跃+闪避"
+    },
+    {
+      "id": "sheet2",
+      "type": "image",
+      "position": {
+        "x": 0,
+        "y": 1100
+      },
+      "data": {
+        "prompt": "2D横版动作游戏角色序列帧图集，3列2行共6个独立动作，纯白色干净背景，无网格线无文字。严格保持参考图的2.5头身Q版石青水墨少年侠客形象（含朱砂红发带、石青云纹短袍、暗墨半肩披风、黑鞘古剑），全部朝向右方、不画大块背景泼墨和刀光特效（刀光由程序独立绘制），彼此留足空白不重叠：第一行依次为【1.第一段迎风斜劈：高举古剑从右上向左下45度斜劈】【2.第二段拧腰平横砍：身体大幅拧转、单手剑水平横向挥砍到底】【3.第三段垫步穿心刺：压低重心跨步向前、古剑完全水平直刺极限伸展】；第二行依次为【4.第四段飞燕旋身斩：腾空半圈转身重挥收剑】【5.上挑撩云：反手由下往上高挑举剑】【6.按鞘居合蓄力：低蹲左手按剑鞘、右手握柄蓄势待发】。保持写意水墨淡彩笔触，16:9。",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "16:9"
+        },
+        "images": [
+          {
+            "assetId": "f0bce8f2-0c3f-4a1b-ac78-87dd0add9f27",
+            "type": "library"
+          }
+        ],
+        "assetId": "4ebe2dcf-261d-4e8c-ba67-25c654985674"
+      },
+      "title": "定稿图集2 · 单手旧剑 四段连招+上挑+居合"
+    },
+    {
+      "id": "sheet3",
+      "type": "image",
+      "position": {
+        "x": 560,
+        "y": 1100
+      },
+      "data": {
+        "prompt": "2D横版动作游戏角色序列帧图集，3列2行共6个独立动作，纯白色干净背景，无网格线无文字。严格保持参考图的2.5头身Q版石青水墨少年侠客形象（含朱砂红发带、石青短袍、暗墨短披风），全部朝向右方、彼此留足空白不重叠：第一行依次为【1.佩戴黑铁拳铠直拳突击】【2.佩戴拳铠腾空回旋高踢】【3.双手持红缨长枪平举毒龙直刺】；第二行依次为【4.双手持长枪挑云上撩】【5.双手肩扛巨大墨铁重锤蓄力】【6.双手抡起大重锤全力砸地】。保持写意水墨淡彩笔触，16:9。",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "16:9"
+        },
+        "images": [
+          {
+            "assetId": "f0bce8f2-0c3f-4a1b-ac78-87dd0add9f27",
+            "type": "library"
+          }
+        ],
+        "assetId": "9c577c88-c763-4b4c-a30d-e1146f823bdf"
+      },
+      "title": "定稿图集3 · 铁拳+长枪+重锤 副兵器动作"
+    },
+    {
+      "id": "sheet4",
+      "type": "image",
+      "position": {
+        "x": 1120,
+        "y": 1100
+      },
+      "data": {
+        "prompt": "2D横版动作游戏敌人序列帧图集，3列2行共6个独立角色，纯白色干净背景，无网格线无文字。画风与参考图完全统一的2.5头身Q版写意水墨淡彩（软笔勾线、松烟墨晕染、朱砂红点睛鬼眼），全部朝向左方面向主角，彼此留足空白不重叠：第一行依次为【1.竹篱水墨小妖卒（佝偻持短刃、呆凶朱砂眼）】【2.水墨小妖挥刃前扑攻击】【3.跳涧墨影小妖（四肢伏地蓄力扑跳）】；第二行依次为【4.学声鬼（悬浮半空、袖袍飘散的诡异淡墨小妖）】【5.红布精英水墨剑客（体型略大、披破旧朱砂红条持长刀）】【6.受击折腰后仰的水墨小妖】。16:9。",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "16:9"
+        },
+        "images": [
+          {
+            "assetId": "f0bce8f2-0c3f-4a1b-ac78-87dd0add9f27",
+            "type": "library"
+          }
+        ],
+        "assetId": "e3cc4ecd-b28d-4ca9-b8c4-8a79f14fde38"
+      },
+      "title": "定稿图集4 · Q版水墨妖卒敌人"
+    },
+    {
+      "id": "sheet5",
+      "type": "image",
+      "position": {
+        "x": 1680,
+        "y": 1100
+      },
+      "data": {
+        "prompt": "2D横版动作游戏角色序列帧图集，3列2行共6个独立动作，纯白色干净背景，无网格线无文字。严格保持参考图的2.5头身Q版石青水墨少年侠客形象（含朱砂红发带、石青云纹短袍、暗墨半肩披风、黑鞘古剑），全部朝向右方、不画大块背景泼墨和刀光特效，彼此留足空白不重叠：第一行依次为【1.招架格挡：双手横持黑鞘古剑架在身前挡格，肩耸肩缩、膝盖微屈重心下沉】【2.受击后退：被击中头歪向后方、身体后仰、红发带甩向前方，后脚跟拖地向后滑】【3.落地缓冲：单膝弯曲屈膝落地、一手撑地一手持剑缓冲】；第二行依次为【4.倒地被击倒：仰面倒地、古剑脱手掉在身旁地面】【5.被打醒爬起：单膝跪地一手按膝一手拎剑，正要撑起】【6.站立喘息：双手拄剑、肩膀起伏、体力耗尽喘息】。保持写意水墨淡彩笔触，16:9。",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "params": {
+          "resolution": "1K",
+          "aspectRatio": "16:9"
+        },
+        "images": [
+          {
+            "assetId": "f0bce8f2-0c3f-4a1b-ac78-87dd0add9f27",
+            "type": "library"
+          }
+        ],
+        "assetId": "f9f2cea4-bfa2-4dcc-966e-434be7177810"
+      },
+      "title": "定稿图集5 · 招架/受击/倒地/起身/喘息"
+    }
+  ],
+  "edges": [],
+  "id": "3852ea85-074f-4fd1-bfe1-ce40160933a1"
+}

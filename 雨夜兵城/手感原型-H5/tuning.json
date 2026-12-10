@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "values": [
+    { "id": "player.runSpeed", "label": "奔跑最高速度", "value": 6.2, "min": 3, "max": 12, "step": 0.2 },
+    { "id": "player.jumpVelocity", "label": "起跳初速度", "value": 13.8, "min": 6, "max": 24, "step": 0.2 },
+    { "id": "player.gravity", "label": "重力", "value": 38, "min": 15, "max": 90, "step": 1 },
+    { "id": "player.dodgeDistance", "label": "闪避距离（身位）", "value": 2.6, "min": 0.6, "max": 6, "step": 0.1 },
+    { "id": "combat.hitstopMul", "label": "打击顿帧倍率", "value": 1, "min": 0, "max": 2.5, "step": 0.1 },
+    { "id": "combat.shakeMul", "label": "震屏幅度倍率", "value": 1, "min": 0, "max": 2.5, "step": 0.1 },
+    { "id": "combat.lungeBonus", "label": "出招吸附距离", "value": 1.35, "min": 0, "max": 2.5, "step": 0.1 },
+    { "id": "combat.inputBufferFrames", "label": "按键输入缓冲帧", "value": 9, "min": 0, "max": 24, "step": 1 },
+    { "id": "combat.perfectDodgeWindow", "label": "完美闪避判定帧", "value": 9, "min": 0, "max": 25, "step": 1 },
+    { "id": "enemy.maxMeleeTokens", "label": "普通难度同时进攻数", "value": 2, "min": 1, "max": 6, "step": 1 }
+  ]
+}

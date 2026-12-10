@@ -1,0 +1,21 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+
+# Local Tool Cache & Logs
+.ohmygame/
+*.log
+npm-debug.log*
+
+# Large Archive Duplicates
+*.zip
+*.rar
+*.7z
+
+# OS & Editor Temporary Files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/

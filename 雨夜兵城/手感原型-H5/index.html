@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>《雨夜兵城》第一章《后林有人喊》正式开发版 v1.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部开发快捷栏（正式打包抖音小游戏时隐藏此开发条即可） -->
+    <header id="topbar">
+      <div class="brand">
+        <span class="badge">v1.0 方案A正式版</span>
+        <strong>雨夜兵城 · 第一章《后林有人喊》</strong>
+      </div>
+      <div class="top-actions">
+        <button id="btnGoHome" class="btn active">雨夜门灯(主界面)</button>
+        <button id="btnModeChapter" class="btn">直接5分钟闯关</button>
+        <button id="btnModeSandbox" class="btn">木桩试炼沙盒</button>
+        <label class="toggle-inline">
+          <input type="checkbox" id="chkQuickAssist" />
+          <span>一键连招</span>
+        </label>
+        <label class="toggle-inline">
+          <input type="checkbox" id="chkQuickHitbox" />
+          <span>判定框</span>
+        </label>
+        <button id="btnToggleDebug" class="btn accent">⚙ 调参面板 (Tab)</button>
+      </div>
+    </header>
+
+    <!-- 16:9 横屏主舞台 (1280x720 设计基准) -->
+    <main id="stage-wrap">
+      <div id="stage">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+        <!-- 抖音/微信右上角官方胶囊占位安全线示意 (宽108x高36，所有UI严格左移避让) -->
+        <div id="douyin-capsule" title="抖音小游戏官方右上角胶囊避让安全区">··· &nbsp;|&nbsp; ⊗</div>
+
+        <!-- 局内右上暂停/返村按钮（严格位于官方胶囊左侧 X < 1120px） -->
+        <button id="btnInGameHome" class="hud-pause hidden" title="暂停/返回村口">❚❚ 返村</button>
+
+        <!-- ================= 界面 1：雨夜村口门灯 · 主界面 ================= -->
+        <div id="homeOverlay" class="home-layer">
+          <div class="home-top">
+            <div class="currency-bar">
+              <div class="cur-pill"><span>铜钱</span><b id="lblCoins">120</b></div>
+              <div class="cur-pill"><span>兵器碎片</span><b id="lblShards">2</b></div>
+            </div>
+            <!-- 严格避让右上角抖音胶囊 -->
+            <button id="btnSidebarGift" class="btn ad-btn sidebar-btn">✦ 侧边栏复访领 150 铜钱</button>
+          </div>
+
+          <div class="home-title-block">
+            <div class="chap-seal">壹 · 志怪快打</div>
+            <h1>雨 夜 兵 城</h1>
+            <p class="subtitle">“山道上背后有人喊你名字……千万别应。”</p>
+          </div>
+
+          <div class="home-bottom">
+            <!-- 左下：四大局外养成与收集入口 -->
+            <div class="nav-hub">
+              <button class="nav-tile" data-hub="armory">
+                <strong>兵器库</strong>
+                <small>十三般兵器 · 强化</small>
+              </button>
+              <button class="nav-tile" data-hub="talents">
+                <strong>武学谱</strong>
+                <small>六项护身修行</small>
+              </button>
+              <button class="nav-tile" data-hub="links">
+                <strong>连携录</strong>
+                <small>换兵招式领赏</small>
+                <i id="badgeLinks" class="seal-dot hidden">赏</i>
+              </button>
+              <button class="nav-tile" data-hub="relics">
+                <strong>旧物志</strong>
+                <small>志怪信物 · 剧情</small>
+              </button>
+            </div>
+
+            <!-- 右下：难度切换、局前借兵广告与一键提灯出战 -->
+            <div class="launch-hub">
+              <div class="diff-row">
+                <button id="btnDiffNormal" class="diff-btn active">普通 · 后林有人喊</button>
+                <button id="btnDiffNightmare" class="diff-btn">噩梦 · 雨夜无灯 (双倍掉落)</button>
+              </div>
+              <label class="pre-ad-check">
+                <input type="checkbox" id="chkLoanWeapon" />
+                <span>▶ 看激励视频借一把副兵器直接开局</span>
+              </label>
+              <button id="btnStartBattle" class="launch-btn">提灯入林 · 出战</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 局外二级面板抽屉（兵器库 / 武学谱 / 连携录 / 旧物志） ================= -->
+        <div id="modalHub" class="overlay hidden">
+          <div class="modal-box wide">
+            <div class="hub-header">
+              <h2 id="hubTitle">兵器库</h2>
+              <div class="hub-currencies">
+                <span>铜钱: <b id="lblHubCoins">0</b></span>
+                <span>碎片: <b id="lblHubShards">0</b></span>
+              </div>
+              <button id="btnCloseHub" class="btn">返回门灯 ✕</button>
+            </div>
+            <div id="hubBody" class="hub-body"></div>
+          </div>
+        </div>
+
+        <!-- ================= 极简志怪微演出层（首局6秒引子 / 首通20秒歪铜丝终幕） ================= -->
+        <div id="modalStory" class="overlay story-bg hidden">
+          <div class="story-card">
+            <div id="storyTag" class="chap-seal">壹 · 后林有人喊</div>
+            <p id="storyText" class="story-line"></p>
+            <div class="story-actions">
+              <button id="btnStoryNext" class="btn accent">继续 ▸</button>
+              <button id="btnStorySkip" class="btn">跳过演出</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 界面 2：移动端/触屏虚拟按键层 ================= -->
+        <div id="touch-controls" class="hidden">
+          <div id="stick-zone">
+            <div id="stick-base"><div id="stick-knob"></div></div>
+          </div>
+          <div id="action-cluster">
+            <button id="tBtnSwitch" class="t-btn sub" title="换兵连携 (U/E)">
+              <img id="imgBtnSubWeapon" src="./assets/weapons_all/w01.png" alt="" />
+              <small>U</small>
+            </button>
+            <button id="tBtnJump" class="t-btn mid" title="跳跃 (K/Space)">︿<br/>︿</button>
+            <button id="tBtnParry" class="t-btn parry" title="招架 / 弹反 (I / 右键)">御</button>
+            <button id="tBtnDodge" class="t-btn mid" title="三种随机闪避 (L/Shift)">»</button>
+            <button id="tBtnAttack" class="t-btn main" title="四段连击 / 长按居合蓄力 (J)">
+              <img id="imgBtnMainWeapon" src="./assets/weapons_all/w11.png" alt="" />
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= 界面 3：房间间隙三选一面板 ================= -->
+        <div id="modalDraft" class="overlay hidden">
+          <div class="modal-box">
+            <h2 id="draftTitle">三选一</h2>
+            <div id="draftCards" class="card-row"></div>
+            <div class="modal-footer">
+              <button id="btnAdRefresh" class="btn ad-btn">▶ 看视频换一批心法</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 界面 4：灯火将熄（阵亡复活 / 保底结算） ================= -->
+        <div id="modalDead" class="overlay hidden">
+          <div class="modal-box small">
+            <h2>灯火将熄</h2>
+            <p>后林里的呼喊声越来越近，油灯火苗仅剩豆大一点……</p>
+            <div class="modal-footer">
+              <button id="btnAdRevive" class="btn ad-btn">▶ 添油续灯 (满血复活 + 3秒无敌)</button>
+              <button id="btnGiveUpSettle" class="btn">收剑返村 (保留已得铜钱结算)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 界面 5：通关结算与抖音15秒高光分享页 ================= -->
+        <div id="modalVictory" class="overlay hidden">
+          <div class="modal-box wide">
+            <h2 id="settleHeading">第一章通关 · 雨夜归村</h2>
+            <div class="settle-cols">
+              <div class="settle-left">
+                <div id="victoryStats" class="stats-grid"></div>
+                <div id="dmgBreakdown" class="dmg-bars"></div>
+              </div>
+              <div class="settle-right">
+                <div class="highlight-box">
+                  <span class="hl-badge">● 抖音 15s 高光自动录屏已就绪</span>
+                  <strong id="lblHighlightText">燕子抄水 · 极限擦刃完美闪避反击</strong>
+                  <button id="btnShareDouyin" class="btn accent full">一键发抖音挂载小游戏 · 领 100 铜钱</button>
+                </div>
+                <div class="reward-preview" id="lblRewardPreview">本局收获：铜钱 +120 · 兵器碎片 +2</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button id="btnClaimSingle" class="btn">收剑入袋 (普通领取)</button>
+              <button id="btnAdDouble" class="btn ad-btn">▶ 看视频双倍入袋 (推荐)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧实时手感调试面板 -->
+      <aside id="debugPanel" class="hidden">
+        <div class="panel-head">
+          <h3>手感实时调参面板</h3>
+          <button id="btnCloseDebug" class="btn-icon">✕</button>
+        </div>
+
+        <section class="dbg-group">
+          <h4>沙盒刷怪与副兵器测试</h4>
+          <div class="btn-grid">
+            <button data-spawn="dagger_thief" class="btn sm">+短打影贼</button>
+            <button data-spawn="iron_shield" class="btn sm">+铁盾刀客</button>
+            <button data-spawn="straw_spear" class="btn sm">+蓑衣枪客</button>
+            <button data-spawn="fire_kite" class="btn sm">+机关火鸢</button>
+            <button data-spawn="chain_hound" class="btn sm">+铁链黑犬</button>
+            <button data-spawn="crimson_swordsman" class="btn sm">+红穗剑客</button>
+            <button id="btnSpawnBoss" class="btn sm warn">召唤红衣女鬼Boss</button>
+          </div>
+          <button id="btnClearEnemies" class="btn sm full">清空场上敌人</button>
+          <label class="dbg-row" style="margin-top:8px;">
+            <span>切换副兵器</span>
+            <select id="selSubWeapon">
+              <option value="fist">拳铠 (五段拳脚·剑落拳起)</option>
+              <option value="spear">长枪 (双手持杆·引剑出枪)</option>
+              <option value="hammer">重锤 (双手扛锤·断剑开山)</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="dbg-group">
+          <h4>打击感与偏袒参数</h4>
+          <label class="dbg-slider">
+            <span>分级顿帧倍率 <b id="valHitstop">1.0x</b></span>
+            <input type="range" id="rngHitstop" min="0" max="2.5" step="0.1" value="1.0" />
+          </label>
+          <label class="dbg-slider">
+            <span>震屏幅度倍率 <b id="valShake">1.0x</b></span>
+            <input type="range" id="rngShake" min="0" max="2.5" step="0.1" value="1.0" />
+          </label>
+          <label class="dbg-slider">
+            <span>出招吸附距离 <b id="valLunge">1.0x</b></span>
+            <input type="range" id="rngLunge" min="0" max="2.5" step="0.1" value="1.0" />
+          </label>
+          <label class="dbg-slider">
+            <span>全局慢放检查 <b id="valTimeScale">1.0x</b></span>
+            <input type="range" id="rngTimeScale" min="0.15" max="1.2" step="0.05" value="1.0" />
+          </label>
+        </section>
+
+        <section class="dbg-group">
+          <label class="toggle-row"><input type="checkbox" id="chkGodMode" /> 主角无限生命</label>
+          <label class="toggle-row"><input type="checkbox" id="chkShowPerf" checked /> 显示 FPS / 帧耗时</label>
+          <button id="btnExportJson" class="btn accent full">导出当前 JSON 配置</button>
+        </section>
+      </aside>
+    </main>
+
+    <footer id="helpbar">
+      <span><b>移动</b>: A/D 或 ←/→</span>
+      <span><b>跳跃</b>: K / 空格</span>
+      <span><b>四段剑招</b>: J</span>
+      <span><b>派生</b>: ↑+J挑空 · 跑动+J突进 · 空中↓+J急坠</span>
+      <span><b>停顿变招</b>: 前两段后停半拍再按J</span>
+      <span><b>招架弹反</b>: I / 右键 (迎面出刀自动拼刀)</span>
+      <span><b>闪避</b>: L / Shift</span>
+      <span><b>换兵连携</b>: U / E</span>
+    </footer>
+  </div>
+
+  <script src="src/action-data.js"></script>
+  <script src="src/save-system.js"></script>
+  <script src="src/audio-fx.js"></script>
+  <script src="src/combat-core.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
