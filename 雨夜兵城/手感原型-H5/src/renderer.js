@@ -26,8 +26,34 @@
     };
   }
 
+  // 首段普攻的新原画按 60Hz 逻辑帧排好。命中姿势从各招的 startup 帧开始。
+  const FIRST_ATTACK_ANIMATIONS = Object.fromEntries(Object.entries({
+    sword_light_1: [0, 1, 3, 5, 8, 13],
+    fist_1: [0, 1, 3, 5, 8],
+    spear_1: [0, 2, 5, 7, 10, 15],
+    hammer_1: [0, 2, 4, 6, 8, 9, 10, 11, 12, 13, 15, 17, 18, 21, 25, 30]
+  }).map(([moveId, starts]) => [moveId, starts.map((start, index) => ({
+    start,
+    key: moveId === 'hammer_1'
+      ? `Q_ATK_HAMMER_1_ALIGNED_${String(index + 1).padStart(2, '0')}`
+      : `Q_ATK_${moveId.toUpperCase()}_${index + 1}`
+  }))]));
+  const SWORD_GUARD = FIRST_ATTACK_ANIMATIONS.sword_light_1[0].key;
+  const FIST_GUARD = FIRST_ATTACK_ANIMATIONS.fist_1[0].key;
+  // 拳铠首段向持剑头部比例校准，X 偏移以原画像素计，保留出拳的前探。
+  const FIST_FRAME_ALIGNMENT = {
+    Q_ATK_FIST_1_1: { scale: 0.89, x: 20 },
+    Q_ATK_FIST_1_2: { scale: 0.93, x: -21 },
+    Q_ATK_FIST_1_3: { scale: 0.85, x: 9 },
+    Q_ATK_FIST_1_4: { scale: 0.90, x: 22 },
+    Q_ATK_FIST_1_5: { scale: 0.89, x: 19 }
+  };
+  const SWORD_RUN_FRAMES = Array.from({ length: 16 }, (_, i) => `Q_SWORD_RUN_${String(i + 1).padStart(2, '0')}`);
+
   // 全部统一为 724x724 画布，脚底锚点 (380, 595)
   const SPRITE_KEYS = [
+    ...Object.values(FIRST_ATTACK_ANIMATIONS).flatMap(frames => frames.map(frame => frame.key)),
+    ...SWORD_RUN_FRAMES,
     // —— 2.5 头身 Q 版石青水墨定稿图集（见 美术定稿/Q版水墨序列帧垫图提示词_定稿版.md）——
     // 图集1 基础移动：待机 / 疾跑两拍 / 起跳 / 前滚翻 / 贴地滑步
     'Q1_01', 'Q1_02', 'Q1_03', 'Q1_04', 'Q1_05', 'Q1_06',
@@ -135,6 +161,25 @@
     fist:   './assets/weapons_all/w01.png',
     spear:  './assets/weapons_all/w04.png',
     hammer: './assets/weapons_all/w06.png'
+  };
+
+  // pixelfx 烘焙的像素层（assets/fx/<id>.png + .json，Aseprite 风格帧表）。
+  // 独立播放斩弧、命中和拼刀特效，时序不参与伤害判定。
+  // 数字是 .json 缺失时的兜底（file:// 打开时 fetch 会被拦），与表头一致。
+  const SWORD_BLADE_SHEETS = {
+    diag_down: 'swordArcB', flat_horiz: 'sweep', pierce_cone: 'thrust',
+    spin_fullmoon: 'spin', upward_arc: 'rise', iaido_line: 'iaido', ground_slam: 'plunge'
+  };
+  function swordSheet(name) {
+    return { base: './assets/fx/sword-' + name + '-b', scale: 1.7, fps: 60, frames: 19, cols: 4, fw: 190, fh: 112, pivotX: 70, pivotY: 92 };
+  }
+  const FX_SHEET_MAP = {
+    sweep: swordSheet('sweep'), thrust: swordSheet('thrust'), spin: swordSheet('spin'),
+    rise: swordSheet('rise'), iaido: swordSheet('iaido'), plunge: swordSheet('plunge'), swordLanding: swordSheet('landing'),
+    swordArcB: { base: './assets/fx/sword-arc-b', scale: 1.65, fps: 60, frames: 46, cols: 6, fw: 136, fh: 104, pivotX: 44, pivotY: 92 },
+    swordImpactB: { base: './assets/fx/sword-impact-b', scale: 1.52, fps: 60, frames: 31, cols: 5, fw: 136, fh: 80, pivotX: 44, pivotY: 44 },
+    bladeSpark: { base: './assets/fx/blade-spark', scale: 2.6, fps: 30, frames: 16, cols: 4, fw: 136, fh: 80, pivotX: 44, pivotY: 64 },
+    parryClash: { base: './assets/fx/parry-clash', scale: 2.2, fps: 30, frames: 31, cols: 5, fw: 200, fh: 112, pivotX: 100, pivotY: 96 }
   };
 
   // 旧版剪影帧 -> 2.5 头身 Q 版定稿帧。
@@ -290,6 +335,28 @@
         img.src = url;
         this.weapons[k] = img;
       }
+      // 像素火花层：图片 + 帧表（png/json 同目录），元数据到了就覆盖兜底数值。
+      this.fx = {};
+      for (const [k, def] of Object.entries(FX_SHEET_MAP)) {
+        const rec = {
+          img: new Image(), ready: false, scale: def.scale,
+          fps: def.fps, frames: def.frames, cols: def.cols,
+          fw: def.fw, fh: def.fh, pivotX: def.pivotX, pivotY: def.pivotY
+        };
+        rec.img.onload = () => { rec.ready = true; };
+        rec.img.src = `${def.base}.png`;
+        fetch(`${def.base}.json`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((doc) => {
+            const m = doc && doc.meta && doc.meta.pixelfx;
+            if (!m) return;
+            rec.fps = m.fps; rec.frames = m.frames; rec.cols = m.columns;
+            rec.fw = m.frameSize[0]; rec.fh = m.frameSize[1];
+            rec.pivotX = m.pivot[0]; rec.pivotY = m.pivot[1];
+          })
+          .catch(() => { /* file:// 打开时没有 fetch：用兜底数值照样播 */ });
+        this.fx[k] = rec;
+      }
     }
     ready(img) {
       return img && img.complete && img.naturalWidth > 0;
@@ -305,6 +372,8 @@
       this.world = world;
       this.atlas = new SpriteAtlasLoader();
       this.sparks = [];
+      // pixelfx 叠加层实例池：刀光对象本身只活 11 帧，火星要拖更久，所以单独计时。
+      this._fxPool = [];
       this.lastComboSeen = 0;
       this._hpTrailRatio = 1;
       // 动态朱砂红发带物理拉丝尾迹（固定10点环形复用，零每帧GC分配）
@@ -764,22 +833,15 @@
       ctx.arc(lampX, lampY - 7, 5.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // 门灯下持剑伫立的少年侠客原画立绘（使用正式 Q_IDLE 呼吸帧，脚底严丝合缝踩实地面 H - 145）
+      // 门灯下的主角使用同一张持剑架势。
       const homeX = 468, homeGroundY = H - 145;
       ctx.fillStyle = 'rgba(14, 16, 22, 0.45)';
       ctx.beginPath();
       ctx.ellipse(homeX, homeGroundY + 2, 34, 6, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      const homeFrames = this._pickReady(
-        ['Q_IDLE_01', 'Q_IDLE_02', 'Q_IDLE_03', 'Q_IDLE_05', 'Q_IDLE_06', 'Q_IDLE_05', 'Q_IDLE_03', 'Q_IDLE_02'],
-        null
-      );
-      const homeKey = Array.isArray(homeFrames) && homeFrames.length >= 2
-        ? homeFrames[Math.floor(this.world.frameCount / 11) % homeFrames.length]
-        : this._pickReady('Q_IDLE_01', 'Q1_01');
-      const breathSy = 1 + Math.sin(this.world.frameCount * 0.06) * 0.012;
-      this._drawSpriteCentered(ctx, homeKey, homeX, homeGroundY, 1, 0.33, 0, 1, breathSy, false);
+      const homeKey = this._pickReady(SWORD_GUARD, this._pickReady('Q_IDLE_01', IDLE_SPRITE));
+      this._drawSpriteCentered(ctx, homeKey, homeX, homeGroundY, 1, 0.33, 0, 1, 1, false);
 
       this._drawRain(ctx, W, H - 140);
     }
@@ -788,6 +850,8 @@
     _drawSpriteCentered(ctx, key, sx, sy, facing, scale, rotRad, extraStretchX, extraStretchY, white) {
       const sp = this.atlas.sprites[key] || this.atlas.sprites[IDLE_SPRITE];
       if (!sp || !sp.ready) return;
+      const alignment = FIST_FRAME_ALIGNMENT[key];
+      const frameScale = scale * (alignment?.scale ?? 1);
 
       ctx.save();
       ctx.translate(sx, sy);
@@ -799,10 +863,10 @@
       }
       ctx.drawImage(
         white ? sp.white : sp.canvas,
-        (sp.cropX - 380) * scale,
-        (sp.cropY - 595) * scale,
-        sp.cropW * scale,
-        sp.cropH * scale
+        (sp.cropX - 380) * frameScale + (alignment?.x ?? 0) * scale,
+        (sp.cropY - 595) * frameScale,
+        sp.cropW * frameScale,
+        sp.cropH * frameScale
       );
       ctx.restore();
     }
@@ -890,6 +954,13 @@
       if (p.state === 'attack' && p.currentMove) {
         const m = p.currentMove;
         const f = p.stateFrame;
+        const firstAttack = FIRST_ATTACK_ANIMATIONS[m.id];
+        if (firstAttack?.every(frame => this.atlas.sprites[frame.key]?.ready)) {
+          const next = firstAttack.findIndex(frame => frame.start > f);
+          const pose = firstAttack[(next === -1 ? firstAttack.length : next) - 1];
+          // 新帧已绘制重心变化，直接按共同的脚底锚点播放。
+          return { key: pose.key, rot: 0, sx: 1, sy: 1 };
+        }
         const seq = MOVE_ID_MULTI_FRAMES[m.id] || SWORD_MULTI_FRAMES[m.strikeSprite];
 
         // 四兵器差异化运动动力学参数
@@ -962,14 +1033,18 @@
         return { key: k, rot: 0, sx: 1.0, sy: 1.0 };
       }
 
-      // 疾跑步态循环：全兵器统一走丝滑 8 帧步态（彻底消除“边打空气边滑步”），按兵器区分步频与体态重量感！
+      // 疾跑步态循环，按兵器区分步频和持械姿态。
       if (p.state === 'run') {
         // 起步：速度还没起来的那两帧用前倾蹬地，之后交给步态
         if (Math.abs(p.vx) < 3.0) {
           const startK = this._pickReady('Q_START_01', null);
           if (startK) return { key: startK, rot: 0.03, sx: 1.01, sy: 0.98 };
         }
-        // 拳铠/重锤走专属持械跑图（取前4个完整独立步态，步频干脆不重拍），单手剑/长枪走标准跑图
+        if (wId === 'sword' && SWORD_RUN_FRAMES.every(key => this.atlas.sprites[key]?.ready)) {
+          const index = Math.floor(this.world.frameCount * 1000 / (60 * 30)) % SWORD_RUN_FRAMES.length;
+          return { key: SWORD_RUN_FRAMES[index], rot: 0, sx: 1, sy: 1, runBounce: 0 };
+        }
+        // 拳铠和重锤用专属持械帧，其余情况回退到通用跑图。
         const fistRun = wId === 'fist' ? this._pickReady(['Q_FIST_RUN_01', 'Q_FIST_RUN_02', 'Q_FIST_RUN_03', 'Q_FIST_RUN_04'], null) : null;
         const hamRun = wId === 'hammer' ? this._pickReady(['Q_HAM_RUN_01', 'Q_HAM_RUN_02', 'Q_HAM_RUN_03', 'Q_HAM_RUN_04'], null) : null;
         const baseRun = this._pickReady(
@@ -993,35 +1068,18 @@
         return { key: idx ? 'Q1_03' : 'Q1_02', rot: runCfg.rot, sx: runCfg.sx, sy: runCfg.sy };
       }
 
-      // 待机呼吸循环：按当前手持兵器同步切换专属持械架势（拳铠/长枪/重锤/单手剑）
-      const breathSy = 1.0 + Math.sin(this.world.frameCount * 0.09) * 0.016;
-
       // 急停刹车：刚松手还在滑行，用后仰刹住的姿势，彻底停稳才回架势
       if (Math.abs(p.vx) > 0.6) {
         const stopK = this._pickReady('Q_STOP_01', null);
         if (stopK) return { key: stopK, rot: -0.04, sx: 1.02, sy: 0.97 };
       }
 
-      if (wId === 'fist') {
-        return { key: this._pickReady('Q_FIST_01', 'Q3_01'), rot: 0, sx: 1.0, sy: breathSy };
-      }
-      if (wId === 'spear') {
-        return { key: this._pickReady('Q_SPR_01', 'Q3_03'), rot: 0, sx: 1.0, sy: breathSy };
-      }
-      if (wId === 'hammer') {
-        return { key: this._pickReady('Q_HAM_01', 'Q3_05'), rot: 0, sx: 1.0, sy: breathSy };
-      }
-
-      // 待机往复呼吸循环（剔除劈叉帧 Q_IDLE_04，避免静止时双腿突然抽搐）
-      const idleFrames = this._pickReady(
-        ['Q_IDLE_01', 'Q_IDLE_02', 'Q_IDLE_03', 'Q_IDLE_05', 'Q_IDLE_06', 'Q_IDLE_05', 'Q_IDLE_03', 'Q_IDLE_02'],
-        null
-      );
-      if (Array.isArray(idleFrames) && idleFrames.length >= 2) {
-        const idx = Math.floor(this.world.frameCount / 11) % idleFrames.length;
-        return { key: idleFrames[idx], rot: 0, sx: 1.0, sy: 1.0 };
-      }
-      return { key: this._pickReady('Q_IDLE_01', 'Q1_01'), rot: 0, sx: 1.0, sy: breathSy };
+      // 持剑待机与首段普攻起手共用原画，避免静止时脚底和轮廓跳变。
+      const key = wId === 'fist' ? this._pickReady(FIST_GUARD, this._pickReady('Q_FIST_01', 'Q3_01'))
+        : wId === 'spear' ? this._pickReady('Q_SPR_01', 'Q3_03')
+        : wId === 'hammer' ? this._pickReady('Q_HAM_01', 'Q3_05')
+        : this._pickReady(SWORD_GUARD, this._pickReady('Q_IDLE_01', IDLE_SPRITE));
+      return { key, rot: 0, sx: 1, sy: 1 };
     }
 
     _drawPlanAProtagonist(ctx, p, sx, sy, alpha) {
@@ -1052,13 +1110,17 @@
       const info = this._selectPlanAHeroSprite(p, wId);
       const finalSx = info.sx * (p.squashX || 1);
       const finalSy = info.sy * (p.squashY || 1);
-      const runBounce = p.state === 'run' ? -Math.abs(Math.sin((this.world.frameCount + alpha) * 0.44)) * 3.5 : 0;
+      const runBounce = info.runBounce ?? (p.state === 'run' ? -Math.abs(Math.sin((this.world.frameCount + alpha) * 0.44)) * 3.5 : 0);
       const lungeOx = (info.ox || 0) * p.facing * 0.78;
       const drawX = sx + lungeOx;
       const drawY = sy + runBounce;
 
-      // 动态飘逸朱砂红发带物理拉丝尾迹（挥剑/疾跑/闪避时拉出潇洒 S 型红丝线）
-      this._updateAndDrawRibbonTrail(ctx, drawX - p.facing * 10, drawY - 77, p.facing, p.state === 'attack' || p.state === 'dodge');
+      // 站定时只显示原画里的发带。
+      if (p.state === 'idle' && Math.abs(p.vx) <= 0.6) {
+        this._ribbonPts[0].init = false;
+      } else {
+        this._updateAndDrawRibbonTrail(ctx, drawX - p.facing * 10, drawY - 77, p.facing, p.state === 'attack' || p.state === 'dodge');
+      }
 
       // 挥出极点 3 层凌厉瞬移水墨残影（出刀前 5 帧拉出剑客残影感）
       if (p.state === 'attack' && p.currentMove) {
@@ -1390,6 +1452,28 @@
     _drawLayeredBladeVFX(ctx, items, toScreenX, toScreenY) {
       for (const s of items) {
         if (!s.active) continue;
+        const age = Math.max(0, s.age - 1);
+        if (s.tag === 'sword') {
+          const sheet = SWORD_BLADE_SHEETS[s.fxType];
+          if (this.atlas.fx[sheet]?.ready) {
+            const diagonal = sheet === 'swordArcB';
+            const sx = toScreenX(s.bladeX + (diagonal ? s.facing * 0.5 : 0));
+            const sy = toScreenY(s.bladeY) + (diagonal ? 4 : 0);
+            this._drawFxSheet(ctx, sheet, sx, sy, s.facing, diagonal ? 2 + age * 2 : age);
+            continue;
+          }
+        }
+        if (s.tag === 'swordImpactB' || s.tag === 'swordLanding') {
+          this._drawFxSheet(ctx, s.tag, toScreenX(s.x), toScreenY(s.y), s.facing, s.tag === 'swordImpactB' ? age * 2 : age);
+          continue;
+        }
+        // 每次挥砍挂一层 pixelfx 像素火花（持剑火星 / 拼刀金铁星）。
+        // 用 slash 自带的 spawnId 判新：CappedPool 会复用对象，WeakSet 只能命中第一次。
+        if (s.tag && s.spawnId !== s._fxSpawnId) {
+          s._fxSpawnId = s.spawnId;
+          const kind = s.tag === 'sword' ? 'bladeSpark' : (s.tag === 'parry' ? 'parryClash' : null);
+          if (kind) this._fxPool.push({ kind, x: s.x + s.facing * s.w * 0.62, y: s.y + s.h * 0.45, facing: s.facing, t: 0 });
+        }
         const prog = 1 - s.life / s.maxLife;
         const alpha = (s.life / s.maxLife) * 0.92;
         const sx = toScreenX(s.x);
@@ -1401,6 +1485,10 @@
         ctx.globalAlpha = alpha;
         const mainCol = s.crimson ? '#C83E32' : s.gold ? '#C9963B' : '#232220';
         const edgeCol = s.crimson ? '#F6D6CE' : s.gold ? '#FFF3D1' : '#C83E32';
+        // 刃口闪白：持剑刀光的前 2 帧把寒锋提到纯白并加一层辉光，之后回落到朱砂/赤金。
+        const flash = s.tag === 'sword' && s.age <= 1;
+        const edgePaint = flash ? '#FFFFFF' : edgeCol;
+        // 闪白只落在寒锋那一笔：墨体全程保持水墨，不整条弧提亮。
 
         if (s.fxType === 'diag_down') {
           // FX01：写意书法飞白斜劈剑弧（浓墨主弧 + 朱砂寒锋 + 干笔拉丝 + 飞溅墨点）
@@ -1414,7 +1502,7 @@
           ctx.closePath();
           ctx.fill();
           // 锐利朱砂/赤金内锋
-          ctx.strokeStyle = edgeCol;
+          ctx.strokeStyle = edgePaint;
           ctx.lineWidth = 3.2 * (1 - prog * 0.45);
           ctx.beginPath();
           ctx.arc(3, 1, rad * 0.96, -1.25, 0.86);
@@ -1442,7 +1530,7 @@
           ctx.ellipse(-14, 0, rx * 0.72, ry * 0.56, -0.05, 1.48, -1.48, true);
           ctx.closePath();
           ctx.fill();
-          ctx.strokeStyle = edgeCol;
+          ctx.strokeStyle = edgePaint;
           ctx.lineWidth = 3 * (1 - prog * 0.4);
           ctx.beginPath();
           ctx.ellipse(18, -1, rx * 0.98, ry * 0.92, -0.05, -1.22, 1.28);
@@ -1465,14 +1553,14 @@
           ctx.lineTo(12, 0);
           ctx.closePath();
           ctx.fill();
-          ctx.fillStyle = edgeCol;
+          ctx.fillStyle = edgePaint;
           ctx.beginPath();
           ctx.moveTo(-10, -4 * (1 - prog));
           ctx.lineTo(sw * 1.18, 0);
           ctx.lineTo(-10, 4 * (1 - prog));
           ctx.closePath();
           ctx.fill();
-          ctx.strokeStyle = edgeCol;
+          ctx.strokeStyle = edgePaint;
           ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.ellipse(24 + prog * 34, 0, 7, 24 * (1 - prog * 0.45), 0, 0, Math.PI * 2);
@@ -1488,7 +1576,7 @@
           ctx.arc(-18, 4, rad * 0.72, 1.22, -2.45, true);
           ctx.closePath();
           ctx.fill();
-          ctx.strokeStyle = edgeCol;
+          ctx.strokeStyle = edgePaint;
           ctx.lineWidth = 4.2 * (1 - prog * 0.35);
           ctx.beginPath();
           ctx.arc(2, 0, rad * 0.98, -2.25, 1.12);
@@ -1509,7 +1597,7 @@
           ctx.arc(-16, 6, rad * 0.74, -1.52, 1.28, false);
           ctx.closePath();
           ctx.fill();
-          ctx.strokeStyle = edgeCol;
+          ctx.strokeStyle = edgePaint;
           ctx.lineWidth = 3 * (1 - prog * 0.4);
           ctx.beginPath();
           ctx.arc(3, -1, rad * 0.97, 1.15, -1.42, true);
@@ -1547,6 +1635,38 @@
         }
 
         ctx.restore();
+      }
+
+      this._drawFxPool(ctx, toScreenX, toScreenY);
+    }
+
+    // pixelfx 像素层：按帧表铺一帧，pivot 对准刀光命中点，朝向跟随刀光。
+    _drawFxSheet(ctx, kind, sx, sy, facing, tFrames) {
+      const fx = this.atlas.fx[kind];
+      if (!fx || !fx.ready) return;
+      const frame = Math.floor((tFrames * fx.fps) / 60);
+      if (frame < 0 || frame >= fx.frames) return;
+      const col = frame % fx.cols;
+      const row = Math.floor(frame / fx.cols);
+      const sc = fx.scale || 1;
+      // 末段线性淡出，避免硬切
+      const fade = Math.min(1, (fx.frames - frame) / Math.max(1, fx.frames * 0.25));
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.scale(facing < 0 ? -sc : sc, sc);
+      ctx.globalAlpha = fade;
+      ctx.drawImage(fx.img, col * fx.fw, row * fx.fh, fx.fw, fx.fh, -fx.pivotX, -fx.pivotY, fx.fw, fx.fh);
+      ctx.restore();
+    }
+
+    // 火花层寿命比刀光长（刀光 11 帧，hit-spark 16 帧 @30fps≈32 逻辑帧），所以单独计时。
+    _drawFxPool(ctx, toScreenX, toScreenY) {
+      for (let i = this._fxPool.length - 1; i >= 0; i--) {
+        const f = this._fxPool[i];
+        const fx = this.atlas.fx[f.kind];
+        if (!fx) { this._fxPool.splice(i, 1); continue; }
+        this._drawFxSheet(ctx, f.kind, toScreenX(f.x), toScreenY(f.y), f.facing, f.t);
+        if (++f.t > (fx.frames * 60) / fx.fps) this._fxPool.splice(i, 1);
       }
     }
 

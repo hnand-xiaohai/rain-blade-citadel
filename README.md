@@ -42,6 +42,13 @@ npm run dev
 npm run build
 ```
 
+## 素材制作使用的 Codex 技能
+
+| 技能 | 在本项目中的用途 |
+| --- | --- |
+| [sprite-gen-agent](https://github.com/jeonghwanko/sprite-gen-agent) | 制作主角的武器动作序列帧，包括单手剑持械跑步和重锤首段普攻，每套各 16 帧。成品位于 [角色精灵目录](雨夜兵城/手感原型-H5/assets/sprites/)。 |
+| [pixelfx](https://github.com/patch-gg/pixelfx) | 制作单手剑的剑光、拖尾与命中火花。游戏从 [特效目录](雨夜兵城/手感原型-H5/assets/fx/) 加载图集和帧表，横斩、直刺、旋斩等派生特效可用 [渲染脚本](tools/render-sword-fx.mjs) 重新生成。 |
+
 ## 核心操作指南
 
 | 按键 | 操作 |

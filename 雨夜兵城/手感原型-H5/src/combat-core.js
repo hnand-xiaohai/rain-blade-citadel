@@ -98,7 +98,8 @@
 
       this.particles = new CappedPool(60, () => ({ x: 0, y: 0, vx: 0, vy: 0, size: 4, color: '#111', life: 0, maxLife: 1 }));
       this.popups = new CappedPool(20, () => ({ x: 0, y: 0, vy: 0, text: '', color: '#fff', scale: 1, life: 0, maxLife: 1 }));
-      this.slashes = new CappedPool(8, () => ({ x: 0, y: 0, w: 1, h: 1, facing: 1, color: '#fff', gold: false, crimson: false, fxType: 'diag_down', life: 0, maxLife: 1 }));
+      // 一剑可同时扫中场内 15 个敌人，给每处命中和仍在消散的剑光各留位置。
+      this.slashes = new CappedPool(32, () => ({ x: 0, y: 0, w: 1, h: 1, facing: 1, color: '#fff', gold: false, crimson: false, fxType: 'diag_down', tag: null, age: 0, life: 0, maxLife: 1 }));
       this.afterimages = new CappedPool(12, () => ({ x: 0, y: 0, facing: 1, spriteKey: 'G_RUN1', life: 0, maxLife: 1, explodeTimer: 0 }));
 
       this.mode = 'home'; // 'home' | 'chapter' | 'sandbox'
@@ -888,7 +889,12 @@
         this.hitstop.freeze(p, 10);
         this.slowMoFrames = 16;
         this.addShake(9, 14);
-        this._spawnSlash(p.x + p.facing * 1.1, p.y + 0.95, 3.0, 1.3, p.facing, '#D6453A', true, true, 'iaido_line');
+        const swordExecute = this.activeWeaponId === 'sword';
+        const cut = this._spawnSlash(p.x + p.facing * 1.1, p.y + 0.95, 3.0, 1.3, p.facing, '#D6453A', true, true, 'iaido_line', swordExecute ? 'sword' : null, swordExecute ? 19 : 11);
+        if (swordExecute) {
+          cut.bladeX = p.x; cut.bladeY = p.y;
+          this._spawnSwordImpact(t);
+        }
         this._spawnPopup(t.x, t.y + 1.8, '斩·处决!', '#F6C177', 1.45);
         this._spawnPopup(p.x, p.y + 2.0, `+${heal}`, '#7CE38B', 1.1);
         this.bestHighlight = `一剑处决【${t.name}】· 滴血不沾`;
@@ -1161,7 +1167,8 @@
         const visCx = (atkBox.left + atkBox.right) * 0.5;
         const isCrimson = p.perfectCounterBuff;
         const isGold = p.isPerfectLink || m.isFinisher;
-        this._spawnSlash(
+        const sword = this.activeWeaponId === 'sword';
+        const cut = this._spawnSlash(
           visCx,
           p.y + hb.y,
           visW,
@@ -1170,8 +1177,14 @@
           isCrimson ? '#D6453A' : isGold ? '#F6C177' : wpn.color,
           isGold,
           isCrimson,
-          m.fxType || 'diag_down'
+          m.fxType || 'diag_down',
+          this.activeWeaponId,
+          sword ? 19 : 11
         );
+        if (sword) {
+          cut.bladeX = p.x; cut.bladeY = p.y;
+          p.swordSlashId = cut.spawnId;
+        }
       }
 
       if (f >= activeStart && f < activeEnd) {
@@ -1323,7 +1336,7 @@
       this.slowMoFrames = 10;
       this.perfectDodges++; // 计入统计里的"极限应对"
       this.bestHighlight = '金铁交鸣 · 一线弹反';
-      this._spawnSlash(p.x + p.facing * 0.9, p.y + 1.0, 2.2, 1.2, p.facing, '#FFE49C', true, false, 'diag_down');
+      this._spawnSlash(p.x + p.facing * 0.9, p.y + 1.0, 2.2, 1.2, p.facing, '#FFE49C', true, false, 'diag_down', 'parry');
       this._spawnPopup(p.x, p.y + 2.25, '★ 金铁交鸣 · 弹反!', '#FFE49C', 1.35);
       global.SoundFX.playParryClang();
 
@@ -1660,6 +1673,7 @@
           x: lerp(p.x, victim.x, 0.62),
           y: (victim.y || p.y) + (victim.h ? victim.h * 0.55 : 1.0)
         };
+        if (this.activeWeaponId === 'sword') this._spawnSwordImpact(victim);
       }
 
       // 按刀光/招式类型注入方向性震屏
@@ -1744,6 +1758,9 @@
         const wasAir = !p.onGround;
         p.onGround = true;
         if (wasAir) {
+          if (p.state === 'attack' && p.currentMove?.id === 'sword_plunge') {
+            this._spawnSlash(p.x, p.y, 0, 0, p.facing, '#C9E1E7', false, false, 'ground_slam', 'swordLanding', 19);
+          }
           const impact = clamp(Math.abs(prevVy) / 16, 0.25, 1.0);
           this._triggerSquash(1 + 0.24 * impact, 1 - 0.22 * impact);
           p.landCushionFrames = Math.round(11 - 4 * impact);
@@ -2798,13 +2815,25 @@
       pop.life = 38; pop.maxLife = 38;
     }
 
-    _spawnSlash(x, y, w, h, facing, color, gold, crimson, fxType) {
+    _spawnSwordImpact(victim) {
+      const facing = this.player.facing;
+      this._spawnSlash(victim.x - facing * victim.w * 0.35, victim.y + victim.h * 0.55,
+        0, 0, facing, '#FFD58C', false, false, null, 'swordImpactB', 16);
+    }
+
+    _spawnSlash(x, y, w, h, facing, color, gold, crimson, fxType, tag, life = 11) {
       const s = this.slashes.acquire();
       s.x = x; s.y = y; s.w = w; s.h = h;
       s.facing = facing; s.color = color;
       s.gold = !!gold; s.crimson = !!crimson;
       s.fxType = fxType || 'diag_down';
-      s.life = 11; s.maxLife = 11;
+      // tag 由渲染层选择特效，不参与判定。
+      s.tag = tag || null;
+      this._slashSeq = (this._slashSeq || 0) + 1;
+      s.spawnId = this._slashSeq;
+      s.age = 0;
+      s.life = life; s.maxLife = life;
+      return s;
     }
 
     _tickPoolsAndCamera() {
@@ -2874,6 +2903,11 @@
       }
       for (const s of this.slashes.items) {
         if (!s.active) continue;
+        // 突进与下落随剑移动，收招或接下一刀后余光留在原处。
+        if (s.spawnId === p.swordSlashId && p.state === 'attack' && p.slashSpawned &&
+            p.stateFrame < p.currentMove.startup + p.currentMove.active) {
+          s.bladeX = p.x; s.bladeY = p.y;
+        }
         s.age++; if (--s.life <= 0) s.active = false;
       }
       for (const img of this.afterimages.items) {
