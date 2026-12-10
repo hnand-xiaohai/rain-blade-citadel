@@ -1864,24 +1864,30 @@
         return false;
       }
 
-      // 3. 蓑衣枪客：保持中远距离控场，玩家贴身则撤步拉枪，出招在【贴地扫枪】与【中平直刺】之间二择
+      // 3. 蓑衣枪客：保持中远距离控场，玩家贴身则【撤步回马挑枪】反击，不再被动挨打
       if (e.typeId === 'straw_spear') {
         if (e.repositionCd > 0) e.repositionCd--;
-        if (dist < 1.85 && e.repositionCd <= 0) {
-          e.repositionCd = full ? 52 : 85;
-          e.vx = -e.facing * cfg.speed * 2.2;
+        if (dist < 1.9 && e.repositionCd <= 0) {
+          e.repositionCd = full ? 55 : 88;
+          e.vx = -e.facing * cfg.speed * 2.4;
+          e.vy = 4.2;
+          if (e.hasToken && Math.random() < 0.65) {
+            e.state = 'startup'; e.stateFrame = Math.max(0, cfg.startup - 14);
+            e.hasDealtHit = false; e.attackKind = 'thrust';
+            this._spawnPopup(e.x, e.y + e.h + 0.35, '撤步挑枪!', '#9CCFD8', 1.0);
+          }
           return true;
         }
         return false;
       }
 
-      // 4. 机关火鸢：纯空中悬停，游走至主角斜上方投放延迟霹雳雷火弹
+      // 4. 机关火鸢：双行为交替——①高空投延迟雷火弹 / ②周期性低空俯冲掠击（给玩家送挑空保龄球机会！）
       if (e.typeId === 'fire_kite') {
-        const targetY = this.groundY + (cfg.hoverHeight || 2.65) + Math.sin(this.frameCount * 0.08 + e.x) * 0.25;
+        const targetY = this.groundY + (cfg.hoverHeight || 2.65) + Math.sin(this.frameCount * 0.08 + e.x) * 0.28;
         e.y = lerp(e.y, targetY, 0.14);
         e.vy = 0;
         e.facing = p.x >= e.x ? 1 : -1;
-        const desiredX = clamp(p.x + (e.x >= p.x ? 2.4 : -2.4), 2.5, this.roomWidth - 2.5);
+        const desiredX = clamp(p.x + (e.x >= p.x ? 2.6 : -2.6), 2.5, this.roomWidth - 2.5);
         const dxDes = desiredX - e.x;
         if (Math.abs(dxDes) > 0.4) {
           e.vx = Math.sign(dxDes) * cfg.speed * slowMul;
@@ -1890,8 +1896,12 @@
         }
         if (e.blinkCd > 0) e.blinkCd--;
         if (e.hasToken && e.blinkCd <= 0 && dist < cfg.range) {
-          e.blinkCd = full ? 75 : 110;
-          e.state = 'startup'; e.stateFrame = 0; e.hasDealtHit = false; e.attackKind = 'bomb';
+          e.blinkCd = full ? 72 : 102;
+          e.state = 'startup'; e.stateFrame = 0; e.hasDealtHit = false;
+          e.attackKind = Math.random() < 0.45 ? 'swoop' : 'bomb';
+          if (e.attackKind === 'swoop') {
+            this._spawnPopup(e.x, e.y + 0.9, '低空俯冲!', '#F6C177', 1.0);
+          }
         }
         return true;
       }
@@ -1967,9 +1977,19 @@
               e.hasDealtHit = false;
               if (e.typeId === 'straw_spear') {
                 e.attackKind = Math.random() < 0.48 ? 'sweep' : 'thrust';
-              } else if (e.typeId === 'dagger_thief' && Math.random() < 0.3) {
-                e.fastComboLeft = 2;
-                e.attackKind = 'normal';
+              } else if (e.typeId === 'dagger_thief') {
+                if (dist > 1.8 && Math.random() < 0.45) {
+                  e.attackKind = 'dash_stab';
+                  e.fastComboLeft = 1;
+                } else {
+                  e.attackKind = 'normal';
+                  e.fastComboLeft = Math.random() < 0.55 ? 2 : 1;
+                }
+              } else if (e.typeId === 'iron_shield') {
+                e.attackKind = Math.random() < 0.45 ? 'heavy_chop' : 'shield_bash';
+              } else if (e.typeId === 'crimson_swordsman') {
+                e.attackKind = Math.random() < 0.5 ? 'tri_slash' : 'normal';
+                if (e.attackKind === 'tri_slash') e.fastComboLeft = 3;
               } else {
                 e.attackKind = 'normal';
               }
@@ -1990,23 +2010,46 @@
             e.state = 'active';
             e.stateFrame = 0;
             if (e.cfg.isFlying) {
-              // 机关火鸢投放延迟霹雳雷火弹
-              this.hazards.push({
-                kind: 'kite_bomb',
-                x: clamp(p.x + (Math.random() - 0.5) * 0.6, 2.2, this.roomWidth - 2.2),
-                y: e.y - 0.3,
-                vy: -2.0,
-                landed: false,
-                timer: 30,
-                maxTimer: 30,
-                radius: 1.45,
-                damage: e.cfg.damage
-              });
+              if (e.attackKind === 'swoop') {
+                // 低空俯冲掠击：压低高度贴身高速掠过，给玩家送挑空保龄球窗口！
+                e.vx = e.facing * 12.5;
+                e.vy = -5.8;
+                global.SoundFX.playWhiff('spear');
+              } else {
+                this.hazards.push({
+                  kind: 'kite_bomb',
+                  x: clamp(p.x + (Math.random() - 0.5) * 0.6, this.arenaLeft + 0.5, this.arenaRight - 0.5),
+                  y: e.y - 0.3,
+                  vy: -2.0,
+                  landed: false,
+                  timer: 30,
+                  maxTimer: 30,
+                  radius: 1.45,
+                  damage: e.cfg.damage
+                });
+              }
             } else if (e.cfg.isLeaper) {
               e.vx = e.facing * e.cfg.leapVx;
               e.vy = e.cfg.leapVy;
-            } else if (e.cfg.dash) {
-              e.vx = e.facing * e.cfg.dash * 4.2;
+              this._spawnSlash(e.x + e.facing * 0.9, e.y + 0.65, 1.8, 0.9, e.facing, '#7CE38B', false, false, 'diag_down');
+              global.SoundFX.playWhiff('fist');
+            } else {
+              // 为所有地面武侠怪补齐出招瞬间专属敌方刀光/枪芒/重劈特效！
+              const dashMul = e.attackKind === 'dash_stab' ? 7.8 : (e.cfg.dash ? e.cfg.dash * 4.2 : 0);
+              if (dashMul) e.vx = e.facing * dashMul;
+              if (e.typeId === 'dagger_thief') {
+                this._spawnSlash(e.x + e.facing * 0.95, e.y + 0.85, 1.7, 0.95, e.facing, '#DCE8F5', false, false, e.fastComboLeft === 1 ? 'flat_horiz' : 'diag_down');
+                global.SoundFX.playWhiff('sword');
+              } else if (e.typeId === 'iron_shield') {
+                this._spawnSlash(e.x + e.facing * 1.15, e.y + 0.9, 2.2, 1.25, e.facing, '#F6C177', e.attackKind === 'heavy_chop', false, e.attackKind === 'heavy_chop' ? 'diag_down' : 'fist_heavy');
+                global.SoundFX.playWhiff('hammer');
+              } else if (e.typeId === 'straw_spear') {
+                this._spawnSlash(e.x + e.facing * 1.65, e.attackKind === 'sweep' ? (e.y + 0.35) : (e.y + 0.95), 3.1, 0.85, e.facing, '#9CCFD8', false, false, e.attackKind === 'sweep' ? 'flat_horiz' : 'pierce_cone');
+                global.SoundFX.playWhiff('spear');
+              } else if (e.typeId === 'crimson_swordsman') {
+                this._spawnSlash(e.x + e.facing * 1.45, e.y + 0.95, e.heavyIai ? 3.8 : 2.3, 1.15, e.facing, '#D6453A', e.heavyIai, true, e.heavyIai ? 'iaido_line' : 'diag_down');
+                global.SoundFX.playWhiff('sword');
+              }
             }
           }
           break;
@@ -2016,24 +2059,35 @@
           e.stateFrame++;
           // 顶盾反撞：整段都是霸体推撞，比普攻更快更远
           const isCounterRush = e.counterRush;
-          if (!e.hasDealtHit && !e.cfg.isFlying) {
-            const reach = isCounterRush ? e.cfg.range + 0.7 : e.cfg.range;
-            const atkLeft = e.facing > 0 ? e.x : e.x - reach;
-            const atkRight = e.facing > 0 ? e.x + reach : e.x;
-            // 蓑衣枪客「贴地扫枪」仅覆盖低空 0.78 身位，玩家起跳即可轻松越过！
-            const atkTop = e.attackKind === 'sweep' ? (e.y + 0.78) : (e.y + e.h * 0.9);
+          if (!e.hasDealtHit && (!e.cfg.isFlying || e.attackKind === 'swoop')) {
+            const reach = isCounterRush ? e.cfg.range + 0.7 : e.cfg.isFlying ? 1.15 : e.cfg.range;
+            const atkLeft = e.cfg.isFlying ? (e.x - reach) : (e.facing > 0 ? e.x : e.x - reach);
+            const atkRight = e.cfg.isFlying ? (e.x + reach) : (e.facing > 0 ? e.x + reach : e.x);
+            const atkTop = e.attackKind === 'sweep' ? (e.y + 0.78) : (e.y + e.h * 0.95);
             const atkBox = { left: atkLeft, right: atkRight, bottom: e.y, top: atkTop };
             if (this._boxesOverlap(atkBox, this.getPlayerHurtbox())) {
               e.hasDealtHit = true;
-              const mul = e.backstab ? 1.5 : e.heavyIai ? 1.75 : (e.fastComboLeft === 1 && e.typeId === 'crimson_swordsman') ? 1.4 : 1.0;
+              const mul = e.backstab ? 1.5 : e.heavyIai ? 1.75 : e.attackKind === 'heavy_chop' ? 1.25 : (e.fastComboLeft === 1 && e.typeId === 'crimson_swordsman') ? 1.4 : 1.0;
               this._damagePlayer(Math.round(e.cfg.damage * mul), e.facing, e);
             }
           }
+          if (e.cfg.isFlying && e.attackKind === 'swoop') {
+            if (e.y < this.groundY + 1.05) e.vy = Math.max(e.vy, 5.2);
+          }
           if (isCounterRush) e.vx = e.facing * 7.0;
 
-          const activeLen = e.heavyIai ? e.cfg.active + 6 : e.cfg.active;
+          const activeLen = e.heavyIai ? e.cfg.active + 6 : (e.cfg.isFlying && e.attackKind === 'swoop') ? 22 : e.cfg.active;
           if (e.stateFrame >= activeLen) {
             e.state = 'recovery'; e.stateFrame = 0;
+            // 铁链黑犬过身折返二连扑：扑空滑过主角身后时 55% 概率立刻掉头再扑！
+            if (e.typeId === 'chain_hound' && !e.hasDealtHit && !e.leapBack && Math.random() < 0.55) {
+              e.leapBack = true;
+              e.facing = p.x >= e.x ? 1 : -1;
+              e.state = 'startup'; e.stateFrame = Math.max(0, e.cfg.startup - 14);
+              e.hasDealtHit = false;
+              this._spawnPopup(e.x, e.y + 1.35, '折返二扑!', '#7CE38B', 0.95);
+              break;
+            }
             // 快刀二连：打完第一刀立刻接第二刀，不给喘息
             if (e.fastComboLeft > 1) {
               e.fastComboLeft--;
@@ -2248,9 +2302,17 @@
       switch (b.state) {
         case 'idle': {
           b.facing = p.x >= b.x ? 1 : -1;
-          b.vx *= 0.82;
           b.umbrellaOpen = true;
-          const wait = b.phase === 1 ? 34 : 22;
+          // 优雅鬼步游斗：出招间隙不再原地罚站，而是贴地轻盈滑步拉扯至 3.8~5.2 身位并拖出淡红残影！
+          const desiredDist = b.phase === 2 ? 3.8 : 4.5;
+          if (dist < desiredDist - 0.8) {
+            b.vx = lerp(b.vx, -b.facing * 5.8, 0.14);
+          } else if (dist > desiredDist + 1.2) {
+            b.vx = lerp(b.vx, b.facing * 6.4, 0.14);
+          } else {
+            b.vx *= 0.86;
+          }
+          const wait = b.phase === 1 ? 32 : 20;
           if (b.stateFrame >= wait) {
             const roll = Math.random();
             if (b.phase === 2 && roll < 0.34 && b.lastMove !== 'shadow_dance') {
@@ -2294,6 +2356,7 @@
           if (b.stateFrame >= 22) {
             b.state = 'umbrella_thrust_hit'; b.stateFrame = 0; b.hasDealtHit = false;
             b.vx = b.facing * 24.0;
+            this._spawnSlash(b.x + b.facing * 1.8, b.y + 0.95, 3.6, 0.95, b.facing, '#D6453A', false, true, 'pierce_cone');
             global.SoundFX.playWhiff('spear');
           }
           break;

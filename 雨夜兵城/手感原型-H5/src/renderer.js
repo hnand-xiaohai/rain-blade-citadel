@@ -54,11 +54,49 @@
     'Q_FIST_09', 'Q_FIST_10', 'Q_FIST_11', 'Q_FIST_12',
     'Q_SPR_01', 'Q_SPR_02', 'Q_SPR_03', 'Q_SPR_04', 'Q_SPR_05', 'Q_SPR_06', 'Q_SPR_07', 'Q_SPR_08',
     'Q_SPR_09', 'Q_SPR_10', 'Q_SPR_11', 'Q_SPR_12',
-    'Q_HAM_01', 'Q_HAM_02', 'Q_HAM_03', 'Q_HAM_04', 'Q_HAM_05', 'Q_HAM_06', 'Q_HAM_07', 'Q_HAM_08'
+    'Q_HAM_01', 'Q_HAM_02', 'Q_HAM_03', 'Q_HAM_04', 'Q_HAM_05', 'Q_HAM_06', 'Q_HAM_07', 'Q_HAM_08',
+    // —— 第一章 6 种全新武侠怪 + Boss「红衣女鬼」42 帧定稿序列帧 ——
+    'DT_01', 'DT_02', 'DT_03', 'DT_04', 'DT_05', 'DT_06', // E01 短打影贼
+    'IS_01', 'IS_02', 'IS_03', 'IS_04', 'IS_05', 'IS_06', // E02 铁盾刀客
+    'SS_01', 'SS_02', 'SS_03', 'SS_04', 'SS_05', 'SS_06', // E03 蓑衣枪客
+    'FK_01', 'FK_02', 'FK_03', 'FK_04', 'FK_05', 'FK_06', // E04 机关火鸢
+    'CH_01', 'CH_02', 'CH_03', 'CH_04', 'CH_05', 'CH_06', // E05 铁链黑犬
+    'CS_01', 'CS_02', 'CS_03', 'CS_04', 'CS_05', 'CS_06', // E06 红穗剑客(精英)
+    'RB_01', 'RB_02', 'RB_03', 'RB_04', 'RB_05', 'RB_06'  // Boss 红衣女鬼
     // Q_HAM_09..14 / Q_SWAP_01..02 属于 sheet13_hammer2_8f.jpg，图还没生成。
     // 先不登记：加载器会为每个键发一次 404 请求，登记了缺口图只会刷一屏失败请求。
     // 图到位后在这里补回来，并按分镜总表接进 SWORD_MULTI_FRAMES / 换兵连击。
   ];
+
+  // 按招式 move.id 精确映射 4 帧起承转合（彻底消除副兵器连招撞帧，榨干全部 12 拳 + 12 枪 + 8 锤原画！）
+  const MOVE_ID_MULTI_FRAMES = {
+    // 拳铠 5 段连击 + 升龙/蓄力（12 帧全铺开，每段拳脚不重样）
+    fist_1:              ['Q_FIST_01', 'Q_FIST_02', 'Q_FIST_03', 'Q_FIST_01'], // 左刺拳
+    fist_2:              ['Q_FIST_04', 'Q_FIST_05', 'Q_FIST_06', 'Q_FIST_04'], // 右崩拳
+    fist_3:              ['Q_FIST_06', 'Q_FIST_07', 'Q_FIST_11', 'Q_FIST_08'], // 贴身上勾拳
+    fist_4:              ['Q_FIST_08', 'Q_FIST_09', 'Q_FIST_10', 'Q_FIST_01'], // 旋风高鞭腿
+    fist_5:              ['Q_FIST_05', 'Q_FIST_07', 'Q_FIST_12', 'Q_FIST_08'], // 破山重崩拳
+    fist_charge_1:       ['Q_FIST_08', 'Q_FIST_11', 'Q_FIST_12', 'Q_FIST_08'], // 裂空升龙拳
+    fist_charge_2:       ['Q_FIST_05', 'Q_FIST_07', 'Q_FIST_12', 'Q_FIST_08'], // 崩山霸王拳风
+    fist_launcher:       ['Q_FIST_08', 'Q_FIST_11', 'Q_FIST_12', 'Q_FIST_08'],
+    fist_air_1:          ['Q_FIST_02', 'Q_FIST_03', 'Q_FIST_06', 'Q_FIST_01'],
+    fist_air_2:          ['Q_FIST_09', 'Q_FIST_10', 'Q_FIST_10', 'Q_FIST_08'],
+    // 长枪 3 段连击 + 蓄力/挑云（12 帧全铺开，区分直刺/横扫/上挑）
+    spear_1:             ['Q_SPR_01', 'Q_SPR_02', 'Q_SPR_05', 'Q_SPR_04'],     // 中平毒龙刺
+    spear_2:             ['Q_SPR_03', 'Q_SPR_08', 'Q_SPR_09', 'Q_SPR_10'],     // 八方盘龙扫
+    spear_3:             ['Q_SPR_04', 'Q_SPR_07', 'Q_SPR_11', 'Q_SPR_12'],     // 回马挑云枪
+    spear_charge_1:      ['Q_SPR_02', 'Q_SPR_05', 'Q_SPR_06', 'Q_SPR_07'],
+    spear_charge_2:      ['Q_SPR_02', 'Q_SPR_06', 'Q_SPR_11', 'Q_SPR_12'],
+    spear_launcher:      ['Q_SPR_08', 'Q_SPR_10', 'Q_SPR_11', 'Q_SPR_12'],
+    spear_run_atk:       ['Q_SPR_02', 'Q_SPR_05', 'Q_SPR_06', 'Q_SPR_04'],
+    // 重锤 2 段 + 蓄力砸地/大摆锤（8 帧全铺开，沉肩蓄势 -> 千钧砸地）
+    hammer_1:            ['Q_HAM_01', 'Q_HAM_02', 'Q_HAM_03', 'Q_HAM_06'],     // 千钧开山砸
+    hammer_2:            ['Q_HAM_04', 'Q_HAM_05', 'Q_HAM_07', 'Q_HAM_08'],     // 飓风大摆锤
+    hammer_charge_1:     ['Q_HAM_02', 'Q_HAM_03', 'Q_HAM_06', 'Q_HAM_07'],
+    hammer_charge_2:     ['Q_HAM_02', 'Q_HAM_03', 'Q_HAM_07', 'Q_HAM_08'],
+    hammer_launcher:     ['Q_HAM_04', 'Q_HAM_05', 'Q_HAM_08', 'Q_HAM_01'],
+    hammer_run_atk:      ['Q_HAM_04', 'Q_HAM_05', 'Q_HAM_07', 'Q_HAM_06']
+  };
 
   // 四把兵器各段招式 4 帧起承转合映射（蓄势 -> 动势 -> 极点挥击 -> 卸力收招）
   const SWORD_MULTI_FRAMES = {
@@ -184,13 +222,49 @@
       const c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(cw * bakeScale));
       c.height = Math.max(1, Math.round(ch * bakeScale));
-      const cx = c.getContext('2d');
+      const cx = c.getContext('2d', { willReadFrequently: !white });
       cx.imageSmoothingQuality = 'high';
       cx.drawImage(tmp, minX, minY, cw, ch, 0, 0, c.width, c.height);
       if (white) {
         cx.globalCompositeOperation = 'source-in';
         cx.fillStyle = '#fff';
         cx.fillRect(0, 0, c.width, c.height);
+      } else {
+        // 全局边缘反白消色（Edge Defringe）：彻底清除主角与全部怪物缩图后外缘残留的 1px 浅白/灰边
+        try {
+          const bw = c.width, bh = c.height;
+          const imgData = cx.getImageData(0, 0, bw, bh);
+          const d = imgData.data;
+          const alphaCopy = new Uint8Array(bw * bh);
+          for (let i = 0; i < bw * bh; i++) alphaCopy[i] = d[i * 4 + 3];
+          for (let y = 0; y < bh; y++) {
+            for (let x = 0; x < bw; x++) {
+              const p = y * bw + x;
+              const a = alphaCopy[p];
+              if (a === 0) continue;
+              const isEdge = a < 242 ||
+                x === 0 || x === bw - 1 || y === 0 || y === bh - 1 ||
+                alphaCopy[p - 1] < 48 || alphaCopy[p + 1] < 48 ||
+                alphaCopy[p - bw] < 48 || alphaCopy[p + bw] < 48;
+              if (!isEdge) continue;
+              const o = p * 4;
+              const r = d[o], g = d[o + 1], b = d[o + 2];
+              const lum = (r + g + b) / 3;
+              const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+              if (lum > 140 && chroma < 48) {
+                if (a < 155 || lum > 196) {
+                  d[o + 3] = 0;
+                } else {
+                  d[o] = (r * 0.32) | 0;
+                  d[o + 1] = (g * 0.32) | 0;
+                  d[o + 2] = (b * 0.32) | 0;
+                  d[o + 3] = Math.round(a * 0.72);
+                }
+              }
+            }
+          }
+          cx.putImageData(imgData, 0, 0);
+        } catch (_) {}
       }
       return c;
     };
@@ -336,12 +410,31 @@
       const isLowHp = hpRatio <= 0.25 && !w.deadState;
       const isNightmare = w.difficulty === 'nightmare';
 
-      // 1. 中景灰蓝雨雾底色（噩梦偏幽暗 / 残血偏冷灰）
-      ctx.fillStyle = this._getBgGradient(ctx, W, H,
-        isNightmare ? 'nightmare' : isLowHp ? 'lowhp' : 'normal');
+      // 1. 随长卷进度（camX 0..152）平滑过渡的剧情化天色氛围（村口微暖 -> 竹林幽翠 -> 雾涧苍白 -> 断桥肃杀 -> 水碓房深墨）
+      const camX = lerp(w.camera.prevX, w.camera.x, alpha);
+      if (isNightmare || isLowHp) {
+        ctx.fillStyle = this._getBgGradient(ctx, W, H, isNightmare ? 'nightmare' : 'lowhp');
+      } else {
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        if (w.mode === 'chapter') {
+          if (camX < 28) {
+            bgGrad.addColorStop(0, '#4E5B61'); bgGrad.addColorStop(0.55, '#8B9A9A'); bgGrad.addColorStop(1, '#B8C1BC');
+          } else if (camX < 74) {
+            bgGrad.addColorStop(0, '#3C4D4B'); bgGrad.addColorStop(0.55, '#728781'); bgGrad.addColorStop(1, '#A6B5AE');
+          } else if (camX < 103) {
+            bgGrad.addColorStop(0, '#4A555E'); bgGrad.addColorStop(0.55, '#8F9CA3'); bgGrad.addColorStop(1, '#C5CECE');
+          } else if (camX < 127) {
+            bgGrad.addColorStop(0, '#353844'); bgGrad.addColorStop(0.55, '#6B6D78'); bgGrad.addColorStop(1, '#9BA0A6');
+          } else {
+            bgGrad.addColorStop(0, '#1D1E24'); bgGrad.addColorStop(0.55, '#34333A'); bgGrad.addColorStop(1, '#544E4B');
+          }
+        } else {
+          bgGrad.addColorStop(0, '#4B5960'); bgGrad.addColorStop(0.55, '#889796'); bgGrad.addColorStop(1, '#B8C0BA');
+        }
+        ctx.fillStyle = bgGrad;
+      }
       ctx.fillRect(0, 0, W, H);
 
-      const camX = lerp(w.camera.prevX, w.camera.x, alpha);
       const zoom = w.camera.zoom;
       ctx.translate(W / 2 + w.camera.shakeX, H * 0.58 + w.camera.shakeY);
       ctx.scale(zoom, zoom);
@@ -358,15 +451,57 @@
       const py = lerp(w.player.prevY, w.player.y, alpha);
       this._drawLanternPools(ctx, w, px, py, toScreenX, toScreenY);
 
-      // 前景湿润水墨石面与高台
-      ctx.fillStyle = '#4B4D4B';
+      // 前景湿润水墨石面（含石板砖缝、断桥木板桥面、水碓木地板、雨滴水圈涟漪、以及剧情伏笔两行湿脚印！）
+      const isBridgeView = w.mode === 'chapter' && camX >= 101 && camX <= 128;
+      const isMillView = w.mode === 'chapter' && camX >= 126;
+      ctx.fillStyle = isMillView ? '#3A312A' : isBridgeView ? '#42372F' : '#4B4D4B';
       ctx.fillRect(-80, groundScreenY, W + 160, H - groundScreenY + 80);
-      ctx.fillStyle = '#2A2B29';
-      ctx.fillRect(-80, groundScreenY, W + 160, 4);
-      ctx.fillStyle = 'rgba(248, 245, 238, 0.32)';
-      ctx.fillRect(-80, groundScreenY + 12, W + 160, 3);
-      ctx.fillStyle = 'rgba(28, 28, 26, 0.35)';
+      ctx.fillStyle = isMillView ? '#241D17' : '#2A2B29';
+      ctx.fillRect(-80, groundScreenY, W + 160, 4.5);
+      ctx.fillStyle = 'rgba(248, 245, 238, 0.28)';
+      ctx.fillRect(-80, groundScreenY + 12, W + 160, 2.5);
+      ctx.fillStyle = 'rgba(22, 22, 20, 0.38)';
       ctx.fillRect(-80, groundScreenY + 34, W + 160, H - groundScreenY);
+
+      // 石板缝 / 木板缝细节（随世界坐标滚动，走路更有真实速度感）
+      const startTile = Math.floor((camX - 12) / 1.5) * 1.5;
+      ctx.strokeStyle = 'rgba(20, 22, 22, 0.32)';
+      ctx.lineWidth = 2;
+      for (let u = startTile; u <= camX + 12; u += 1.5) {
+        const tx = toScreenX(u);
+        ctx.beginPath(); ctx.moveTo(tx, groundScreenY + 4); ctx.lineTo(tx - 14, groundScreenY + 34); ctx.stroke();
+      }
+
+      // 动态雨滴砸地水圈涟漪（6 个错峰循环的湿石板涟漪）
+      ctx.strokeStyle = 'rgba(232, 240, 242, 0.34)';
+      ctx.lineWidth = 1.4;
+      for (let r = 0; r < 6; r++) {
+        const cyc = (w.frameCount + r * 11) % 36;
+        const prog = cyc / 36;
+        const rx = ((r * 237 + Math.floor((w.frameCount + r * 11) / 36) * 149) % W);
+        const ry = groundScreenY + 10 + (r % 3) * 9;
+        ctx.globalAlpha = (1 - prog) * 0.45;
+        ctx.beginPath();
+        ctx.ellipse(rx, ry, 4 + prog * 18, 1.5 + prog * 4.5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // 剧情核心伏笔可视化：第一~四境泥地上的【阿禾缺角鞋印】与紧贴压在后头的【红衣窄脚印】！
+      if (w.mode === 'chapter') {
+        for (let u = 8; u <= 102; u += 2.6) {
+          const fx = toScreenX(u);
+          if (fx < -20 || fx > W + 20) continue;
+          // 阿禾的缺角大鞋印
+          ctx.fillStyle = 'rgba(20, 22, 24, 0.42)';
+          ctx.beginPath(); ctx.ellipse(fx, groundScreenY + 18, 8, 3, 0, 0, Math.PI * 2); ctx.fill();
+          // 第三境起：压在阿禾鞋印旁的窄小绣花湿脚印（淡淡暗红/深墨积水感）
+          if (u >= 32) {
+            ctx.fillStyle = 'rgba(130, 32, 32, 0.34)';
+            ctx.beginPath(); ctx.ellipse(fx - 10, groundScreenY + 23, 5.2, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
 
       const leftWallX = toScreenX(1.2);
       const rightWallX = toScreenX(w.roomWidth - 0.9);
@@ -626,9 +761,22 @@
       ctx.arc(lampX, lampY - 7, 5.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // 门灯下持剑伫立的少年侠客原画立绘
-      const breath = Math.sin(this.world.frameCount * 0.06) * 2;
-      this._drawSpriteCentered(ctx, 'Q1_01', 495, H - 142 + breath, 1, 0.44, 0);
+      // 门灯下持剑伫立的少年侠客原画立绘（使用正式 Q_IDLE 呼吸帧，脚底严丝合缝踩实地面 H - 145）
+      const homeX = 468, homeGroundY = H - 145;
+      ctx.fillStyle = 'rgba(14, 16, 22, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(homeX, homeGroundY + 2, 34, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const homeFrames = this._pickReady(
+        ['Q_IDLE_01', 'Q_IDLE_02', 'Q_IDLE_03', 'Q_IDLE_05', 'Q_IDLE_06', 'Q_IDLE_05', 'Q_IDLE_03', 'Q_IDLE_02'],
+        null
+      );
+      const homeKey = Array.isArray(homeFrames) && homeFrames.length >= 2
+        ? homeFrames[Math.floor(this.world.frameCount / 11) % homeFrames.length]
+        : this._pickReady('Q_IDLE_01', 'Q1_01');
+      const breathSy = 1 + Math.sin(this.world.frameCount * 0.06) * 0.012;
+      this._drawSpriteCentered(ctx, homeKey, homeX, homeGroundY, 1, 0.33, 0, 1, breathSy, false);
 
       this._drawRain(ctx, W, H - 140);
     }
@@ -719,46 +867,55 @@
         };
       }
 
-      // 攻击招式：若该招式已生成 3 帧起承转合（蓄/劈/收），自动按阶段切帧；否则回退亚帧弹性动势
+      // 攻击招式：按兵器定制专属起承转合动势（剑凌厉 / 拳极速连打 / 枪大拉大刺 / 锤沉肩重砸）
       if (p.state === 'attack' && p.currentMove) {
         const m = p.currentMove;
         const f = p.stateFrame;
-        const seq = SWORD_MULTI_FRAMES[m.strikeSprite];
+        const seq = MOVE_ID_MULTI_FRAMES[m.id] || SWORD_MULTI_FRAMES[m.strikeSprite];
+
+        // 四兵器差异化运动动力学参数
+        const wDyn = wId === 'fist'
+          ? { backOx: -4, backRot: -0.07, hitOx: 22, hitRot: 0.13, hitSx: 1.13, hitSy: 0.90 }
+          : wId === 'spear'
+          ? { backOx: -14, backRot: -0.10, hitOx: 28, hitRot: 0.08, hitSx: 1.16, hitSy: 0.88 }
+          : wId === 'hammer'
+          ? { backOx: -13, backRot: -0.24, hitOx: 20, hitRot: 0.22, hitSx: 1.18, hitSy: 0.83 }
+          : { backOx: -7, backRot: -0.11, hitOx: 16, hitRot: 0.11, hitSx: 1.09, hitSy: 0.93 };
 
         if (f < m.startup) {
           const windUp = f / Math.max(1, m.startup);
+          const easeIn = windUp * windUp;
           const k = seq ? this._pickReady(seq[0], windupFor(wId, p.onGround)) : windupFor(wId, p.onGround);
           return {
             key: k,
-            ox: -7 * windUp,
-            rot: -0.11 * windUp,
-            sx: 1.0 - 0.05 * windUp,
-            sy: 1.0 + 0.05 * windUp
+            ox: wDyn.backOx * easeIn,
+            rot: wDyn.backRot * easeIn,
+            sx: 1.0 - (wId === 'hammer' ? 0.08 : 0.05) * easeIn,
+            sy: 1.0 + (wId === 'hammer' ? 0.09 : 0.05) * easeIn
           };
         }
         if (f < m.startup + m.active) {
-          const justStruck = f < m.startup + 2;
+          const justStruck = f < m.startup + Math.max(2, Math.ceil(m.active * 0.55));
           const activeKey = justStruck ? (seq && seq[1]) : (seq && seq[2]);
           const k = activeKey ? this._pickReady(activeKey, this._pickReady(seq[1], q(m.strikeSprite))) : q(m.strikeSprite);
-          const isHeavy = m.fxType === 'spin_fullmoon' || m.fxType === 'ground_slam' || m.fxType === 'pierce_cone';
           return {
             key: k,
-            ox: justStruck ? (isHeavy ? 18 : 14) : 9,
-            rot: justStruck ? (isHeavy ? 0.14 : 0.10) : 0.05,
-            sx: justStruck ? 1.09 : 1.03,
-            sy: justStruck ? 0.93 : 0.98
+            ox: justStruck ? wDyn.hitOx : wDyn.hitOx * 0.65,
+            rot: justStruck ? wDyn.hitRot : wDyn.hitRot * 0.55,
+            sx: justStruck ? wDyn.hitSx : (1 + (wDyn.hitSx - 1) * 0.45),
+            sy: justStruck ? wDyn.hitSy : (1 - (1 - wDyn.hitSy) * 0.45)
           };
         }
         const rec = (f - m.startup - m.active) / Math.max(1, m.recovery);
         const easeOut = 1 - Math.pow(1 - rec, 2.2);
-        const settle = Math.exp(-rec * 3.8) * Math.sin(rec * 13);
+        const settle = Math.exp(-rec * 3.8) * Math.sin(rec * (wId === 'hammer' ? 9 : 13));
         const k = seq ? this._pickReady(seq[3] || seq[2], this._pickReady(seq[2], q(m.strikeSprite))) : q(m.strikeSprite);
         return {
           key: k,
-          ox: 8 * (1 - easeOut),
-          rot: 0.04 * (1 - easeOut) + settle * 0.035,
-          sx: 1.0 + settle * 0.028,
-          sy: 1.0 - settle * 0.022
+          ox: (wDyn.hitOx * 0.5) * (1 - easeOut),
+          rot: (wDyn.hitRot * 0.45) * (1 - easeOut) + settle * (wId === 'hammer' ? 0.055 : 0.032),
+          sx: 1.0 + settle * (wId === 'hammer' ? 0.045 : 0.028),
+          sy: 1.0 - settle * (wId === 'hammer' ? 0.04 : 0.022)
         };
       }
 
@@ -774,31 +931,26 @@
         return { key: k, rot: 0, sx: 0.99, sy: 1.01 };
       }
 
-      // 疾跑步态循环：按当前手持兵器同步展示对应武器跑姿（单手剑8帧 / 副兵器专属持械前倾跑姿）
+      // 疾跑步态循环：全兵器统一走丝滑 8 帧步态（彻底消除“边打空气边滑步”），按兵器区分步频与体态重量感！
       if (p.state === 'run') {
-        if (wId === 'fist') {
-          const k = Math.floor(this.world.frameCount / 6) % 2 ? this._pickReady('Q_FIST_04', 'Q3_01') : this._pickReady('Q_FIST_01', 'Q3_01');
-          return { key: k, rot: 0.09, sx: 1.02, sy: 0.98 };
-        }
-        if (wId === 'spear') {
-          const k = Math.floor(this.world.frameCount / 6) % 2 ? this._pickReady('Q_SPR_02', 'Q3_03') : this._pickReady('Q_SPR_01', 'Q3_03');
-          return { key: k, rot: 0.08, sx: 1.02, sy: 0.98 };
-        }
-        if (wId === 'hammer') {
-          const k = Math.floor(this.world.frameCount / 7) % 2 ? this._pickReady('Q_HAM_02', 'Q3_05') : this._pickReady('Q_HAM_01', 'Q3_05');
-          return { key: k, rot: 0.07, sx: 1.01, sy: 0.99 };
-        }
         const runFrames = this._pickReady(
           ['Q_RUN_01', 'Q_RUN_02', 'Q_RUN_03', 'Q_RUN_04', 'Q_RUN_05', 'Q_RUN_06', 'Q_RUN_07', 'Q_RUN_08'],
           null
         );
+        const runCfg = wId === 'fist'
+          ? { div: 2.5, rot: 0.07, sx: 1.03, sy: 0.96 }   // 拳铠：低重心快频疾冲
+          : wId === 'spear'
+          ? { div: 3.0, rot: 0.03, sx: 1.01, sy: 1.00 }   // 长枪：轻盈修长步幅
+          : wId === 'hammer'
+          ? { div: 4.2, rot: 0.05, sx: 1.05, sy: 0.95 }   // 重锤：沉稳重步压地
+          : { div: 3.0, rot: 0.00, sx: 1.00, sy: 1.00 };  // 单手剑：标准潇洒步态
+
         if (Array.isArray(runFrames) && runFrames.length >= 2) {
-          const stepDiv = runFrames.length >= 7 ? 3 : runFrames.length >= 5 ? 4 : 7;
-          const idx = Math.floor(this.world.frameCount / stepDiv) % runFrames.length;
-          return { key: runFrames[idx], rot: 0, sx: 1.0, sy: 1.0 };
+          const idx = Math.floor(this.world.frameCount / runCfg.div) % runFrames.length;
+          return { key: runFrames[idx], rot: runCfg.rot, sx: runCfg.sx, sy: runCfg.sy };
         }
         const idx = Math.floor(this.world.frameCount / 7) % 2;
-        return { key: idx ? 'Q1_03' : 'Q1_02', rot: 0, sx: 1.0, sy: 1.0 };
+        return { key: idx ? 'Q1_03' : 'Q1_02', rot: runCfg.rot, sx: runCfg.sx, sy: runCfg.sy };
       }
 
       // 待机呼吸循环：按当前手持兵器同步切换专属持械架势（拳铠/长枪/重锤/单手剑）
@@ -813,12 +965,13 @@
         return { key: this._pickReady('Q_HAM_01', 'Q3_05'), rot: 0, sx: 1.0, sy: breathSy };
       }
 
+      // 待机往复呼吸循环（剔除劈叉帧 Q_IDLE_04，避免静止时双腿突然抽搐）
       const idleFrames = this._pickReady(
-        ['Q_IDLE_01', 'Q_IDLE_02', 'Q_IDLE_03', 'Q_IDLE_04', 'Q_IDLE_05', 'Q_IDLE_06'],
+        ['Q_IDLE_01', 'Q_IDLE_02', 'Q_IDLE_03', 'Q_IDLE_05', 'Q_IDLE_06', 'Q_IDLE_05', 'Q_IDLE_03', 'Q_IDLE_02'],
         null
       );
       if (Array.isArray(idleFrames) && idleFrames.length >= 2) {
-        const idx = Math.floor(this.world.frameCount / 8) % idleFrames.length;
+        const idx = Math.floor(this.world.frameCount / 11) % idleFrames.length;
         return { key: idleFrames[idx], rot: 0, sx: 1.0, sy: 1.0 };
       }
       return { key: this._pickReady('Q_IDLE_01', 'Q1_01'), rot: 0, sx: 1.0, sy: breathSy };
@@ -876,6 +1029,33 @@
           }
           ctx.restore();
         }
+      }
+
+      // 四兵器专属气质视觉标志（重锤霸体金环 / 拳铠叠劲火星 / 长枪枪尖寒芒）
+      if (wId === 'hammer' && p.state === 'attack' && p.currentMove && p.currentMove.superArmor) {
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        ctx.strokeStyle = '#F6C177';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.ellipse(drawX, drawY - 56, 44, 58, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (wId === 'fist' && this.world.combo >= 3) {
+        ctx.save();
+        const stacks = Math.min(10, Math.floor(this.world.combo / 3));
+        ctx.fillStyle = `rgba(246, 193, 119, ${0.28 + stacks * 0.05})`;
+        ctx.beginPath();
+        ctx.arc(drawX + p.facing * 20, drawY - 48, 8 + stacks * 1.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (wId === 'spear' && p.state === 'attack' && p.currentMove && p.stateFrame >= p.currentMove.startup) {
+        ctx.save();
+        ctx.fillStyle = '#9CCFD8';
+        ctx.beginPath();
+        ctx.arc(drawX + p.facing * 72, drawY - 56, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
 
       ctx.save();
@@ -961,125 +1141,121 @@
         sx += (this.world.frameCount % 2 === 0 ? 1 : -1) * jitAmp;
       }
 
-      // 机关火鸢：纯空中黑漆木鸢（独立矢量水墨绘制，翼下挂冒火星的霹雳弹，失控翻滚带焰尾！）
-      if (e.cfg.isFlying) {
-        ctx.save();
-        ctx.translate(sx, sy - hPx * 0.45);
-        const spin = e.state === 'bomb_fly' ? (this.world.frameCount * 0.45) : Math.sin(this.world.frameCount * 0.16 + e.x) * 0.08;
-        ctx.rotate(spin);
-        ctx.scale(e.facing, 1);
-        const flap = Math.sin(this.world.frameCount * 0.25 + e.x) * 7;
-        // 黑色竹骨木鸢双翼
-        ctx.fillStyle = e.flashFrames > 0 ? '#FFFFFF' : '#251E1C';
-        ctx.strokeStyle = '#6A584A';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(34, 0);
-        ctx.lineTo(-10, -24 - flap);
-        ctx.lineTo(-32, -8 - flap * 0.5);
-        ctx.lineTo(-16, 4);
-        ctx.lineTo(-32, 16 + flap * 0.5);
-        ctx.lineTo(-8, 12);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        // 翼下两枚霹雳雷火弹 + 闪烁火星
-        ctx.fillStyle = '#18181A';
-        ctx.beginPath(); ctx.arc(4, 14, 7.5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(-10, 14, 6.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = (this.world.frameCount % 6 < 3 || e.state === 'bomb_fly') ? '#FF6B4A' : '#F6C177';
-        ctx.beginPath(); ctx.arc(7, 8, e.state === 'bomb_fly' ? 6 : 3.5, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      } else {
-        // 其余 5 种地面武侠怪：复用 Q 版妖卒原画底模 + 高辨识江湖兵器/斗笠/铁盾/铁链挂件！
-        let spriteKey;
-        if (e.cfg.isElite) {
-          spriteKey = (isTelegraph || e.state === 'active') ? 'E6_02' : 'E6_05';
-        } else if (e.cfg.isLeaper) {
-          spriteKey = 'E6_03';
-        } else if (isHit || isAir) {
-          spriteKey = 'E6_06';
-        } else if (e.state === 'active' || isTelegraph) {
-          spriteKey = 'E6_02';
+      // 第一章 6 种全新武侠怪 36 帧定稿原画状态映射（前摇/出招/收招严格分帧 + 基准高度锁死第1帧，杜绝身形时大时小！）
+      let baseIdleKey = 'E6_01';
+      let spriteKey = 'E6_01';
+      if (e.typeId === 'dagger_thief') {
+        baseIdleKey = 'DT_01';
+        if (isHit || isAir || isDown || isPinned) spriteKey = 'DT_06';
+        else if (e.flanking) spriteKey = 'DT_05';
+        else if (e.state === 'active') spriteKey = e.fastComboLeft === 1 ? 'DT_04' : 'DT_03';
+        else if (isTelegraph) spriteKey = 'DT_01'; // 前摇蓄势后拉，判定瞬间切 DT_03/04 爆发挥斩！
+        else if (e.state === 'recovery') spriteKey = 'DT_05';
+        else if (Math.abs(e.vx) > 0.6) spriteKey = (Math.floor(this.world.frameCount / 6) % 2) ? 'DT_02' : 'DT_05';
+        else spriteKey = 'DT_01';
+      } else if (e.typeId === 'iron_shield') {
+        baseIdleKey = 'IS_01';
+        if (e.state === 'stun' || (e.shieldBrokenTimer > 0 && isHit)) spriteKey = 'IS_04';
+        else if (isHit || isAir || isDown || isPinned) spriteKey = 'IS_06';
+        else if (e.state === 'active') spriteKey = (e.attackKind === 'heavy_chop' || !e.cfg.hasFrontShield) ? 'IS_05' : 'IS_03';
+        else if (isTelegraph) spriteKey = e.attackKind === 'heavy_chop' ? 'IS_01' : (e.cfg.hasFrontShield ? 'IS_02' : 'IS_01');
+        else if (Math.abs(e.vx) > 0.4) spriteKey = (Math.floor(this.world.frameCount / 9) % 2) ? 'IS_02' : 'IS_01';
+        else spriteKey = 'IS_01';
+      } else if (e.typeId === 'straw_spear') {
+        baseIdleKey = 'SS_01';
+        if (isHit || isAir || isDown || isPinned) spriteKey = 'SS_06';
+        else if (e.state === 'active') spriteKey = e.attackKind === 'sweep' ? 'SS_02' : 'SS_03';
+        else if (isTelegraph) spriteKey = 'SS_04'; // 前摇拉枪蓄势，出枪瞬间切 SS_02/03！
+        else if (e.repositionCd > 50 && Math.abs(e.vx) > 1.5) spriteKey = 'SS_04';
+        else if (Math.abs(e.vx) > 0.5) spriteKey = (Math.floor(this.world.frameCount / 8) % 2) ? 'SS_05' : 'SS_01';
+        else spriteKey = 'SS_01';
+      } else if (e.typeId === 'fire_kite') {
+        baseIdleKey = 'FK_01';
+        if (e.state === 'bomb_fly') spriteKey = (this.world.frameCount % 6 < 3) ? 'FK_06' : 'FK_05';
+        else if (isHit) spriteKey = 'FK_04';
+        else if (e.state === 'active' || isTelegraph) spriteKey = 'FK_03';
+        else if (Math.abs(e.vx) > 0.8) spriteKey = 'FK_02';
+        else spriteKey = 'FK_01';
+      } else if (e.typeId === 'chain_hound') {
+        baseIdleKey = 'CH_01';
+        if (isDown || e.state === 'stun') spriteKey = 'CH_06';
+        else if (isHit || isAir) spriteKey = 'CH_05';
+        else if (e.state === 'active') spriteKey = 'CH_04';
+        else if (isTelegraph) spriteKey = 'CH_03';
+        else if (Math.abs(e.vx) > 0.8) spriteKey = 'CH_02';
+        else spriteKey = 'CH_01';
+      } else if (e.typeId === 'crimson_swordsman') {
+        baseIdleKey = 'CS_01';
+        if (e.state === 'stun' || isDown) spriteKey = 'CS_06';
+        else if (isHit || isAir) spriteKey = 'CS_04';
+        else if (e.state === 'active') spriteKey = (e.heavyIai || e.fastComboLeft === 1) ? 'CS_05' : 'CS_02';
+        else if (isTelegraph) spriteKey = e.heavyIai ? 'CS_04' : 'CS_03';
+        else spriteKey = 'CS_01';
+      }
+
+      // 敌军持续生命力动势（待机呼吸 + 疾跑踏步弹跳倾身 + 攻击起承转合）
+      let animOx = 0, animOy = 0, animRot = rot, animSx = 1, animSy = scaleY / scaleX;
+      const phaseSeed = (e.x * 1.7 + (e.maxHp % 13));
+      if (e.state === 'chase') {
+        const spd = Math.abs(e.vx);
+        if (spd > 0.4 && !e.cfg.isFlying) {
+          const runPhase = this.world.frameCount * (e.cfg.isHound ? 0.52 : 0.38) + phaseSeed;
+          animOy = -Math.abs(Math.sin(runPhase)) * (e.cfg.isHound ? 8.5 : 5.5);
+          animRot = (e.vx * e.facing >= 0 ? 1 : -1) * 0.08 + Math.sin(runPhase) * 0.04;
+          animSx *= 1 + Math.sin(runPhase * 2) * 0.035;
+          animSy *= 1 - Math.sin(runPhase * 2) * 0.035;
         } else {
-          spriteKey = 'E6_01';
+          const breath = Math.sin(this.world.frameCount * 0.11 + phaseSeed);
+          animSx *= 1 - breath * 0.024;
+          animSy *= 1 + breath * 0.028;
         }
+      } else if (isTelegraph) {
+        const pW = Math.min(1, e.stateFrame / Math.max(1, e.cfg.startup));
+        const ease = pW * pW;
+        animOx = -e.facing * 9 * ease;
+        animRot -= 0.12 * ease;
+        animSx *= 1 - 0.06 * ease;
+        animSy *= 1 + 0.06 * ease;
+      } else if (e.state === 'active') {
+        const justHit = e.stateFrame <= 3;
+        animOx = e.facing * (justHit ? 18 : 10);
+        animRot += justHit ? 0.10 : 0.04;
+        animSx *= justHit ? 1.12 : 1.04;
+        animSy *= justHit ? 0.90 : 0.97;
+      } else if (e.state === 'recovery') {
+        const pR = Math.min(1, e.stateFrame / Math.max(1, e.cfg.recovery));
+        const settle = (1 - pR) * (1 - pR);
+        animOx = e.facing * 8 * settle;
+      }
 
-        const sp = this.atlas.sprites[spriteKey] || this.atlas.sprites.E6_01;
-        const s = sp && sp.cropH ? (e.h * UNIT * ENEMY_SPRITE_H_RATIO) / sp.cropH : scaleX;
-        this._drawSpriteCentered(ctx, spriteKey, sx, sy, e.facing, s, rot, 1, scaleY / scaleX, e.flashFrames > 0);
+      const resolvedKey = this._pickReady(spriteKey, 'E6_01');
+      // 关键：统一以第 1 帧待机图（baseIdleKey）的 cropH 锁定比例，所有动作帧 100% 等比不跳大小！
+      const refSp = this.atlas.sprites[this._pickReady(baseIdleKey, resolvedKey)] || this.atlas.sprites[resolvedKey];
+      const heightRatio = e.cfg.isFlying ? 1.55 : e.cfg.isHound ? 1.25 : ENEMY_SPRITE_H_RATIO;
+      const s = refSp && refSp.cropH ? (e.h * UNIT * heightRatio) / refSp.cropH : scaleX;
+      const drawRot = e.cfg.isFlying && e.state === 'bomb_fly' ? (this.world.frameCount * 0.35) : animRot;
 
-        // 1) 短打影贼：双短匕寒光
-        if (e.typeId === 'dagger_thief') {
-          ctx.strokeStyle = '#DCE8F5';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.moveTo(sx + e.facing * 12, sy - hPx * 0.52);
-          ctx.lineTo(sx + e.facing * 32, sy - hPx * 0.42);
-          ctx.moveTo(sx - e.facing * 6, sy - hPx * 0.48);
-          ctx.lineTo(sx - e.facing * 20, sy - hPx * 0.36);
-          ctx.stroke();
+      // 出招极点 2 层水墨速度残影
+      if (e.state === 'active' && !e.cfg.isFlying && e.stateFrame <= 5) {
+        ctx.save();
+        for (let gi = 1; gi <= 2; gi++) {
+          ctx.globalAlpha = 0.24 * (1 - gi * 0.35);
+          this._drawSpriteCentered(ctx, resolvedKey, sx + animOx - e.facing * gi * 12, sy + animOy, e.facing, s, drawRot * 0.5, animSx, animSy, false);
         }
-        // 3) 蓑衣枪客：竹斗笠 + 超长黑铁红缨枪（扫枪压低贴地、直刺平端亮红光）
-        if (e.typeId === 'straw_spear') {
-          // 斗笠
-          ctx.fillStyle = '#3B362A';
-          ctx.strokeStyle = '#1E1B16';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(sx - 30, sy - hPx * 0.88);
-          ctx.lineTo(sx, sy - hPx * 1.08);
-          ctx.lineTo(sx + 30, sy - hPx * 0.88);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-          // 长枪
-          const isSweep = e.attackKind === 'sweep' && (isTelegraph || e.state === 'active');
-          const yTip = isSweep ? (sy - 12) : (sy - hPx * 0.55);
-          const xStart = sx - e.facing * 36;
-          const xTip = sx + e.facing * (e.state === 'active' ? 148 : 112);
-          ctx.strokeStyle = '#252320';
-          ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.moveTo(xStart, sy - hPx * 0.50); ctx.lineTo(xTip, yTip); ctx.stroke();
-          ctx.fillStyle = '#E6EEF8';
-          ctx.beginPath();
-          ctx.moveTo(xTip, yTip - 4); ctx.lineTo(xTip + e.facing * 18, yTip); ctx.lineTo(xTip, yTip + 4);
-          ctx.closePath(); ctx.fill();
-          // 红缨
-          ctx.fillStyle = '#C83E32';
-          ctx.fillRect(xTip - e.facing * 8, yTip + 1, 7, 10);
-          if (isSweep && isTelegraph) {
-            ctx.strokeStyle = 'rgba(246, 193, 119, 0.72)';
-            ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.moveTo(sx, sy - 4); ctx.lineTo(sx + e.facing * 165, sy - 4); ctx.stroke();
-          }
-        }
-        // 5) 铁链黑犬：铁项圈 + 拖地断铁链
-        if (e.typeId === 'chain_hound') {
-          ctx.strokeStyle = '#6E7582';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.moveTo(sx + e.facing * 12, sy - hPx * 0.55);
-          ctx.quadraticCurveTo(sx - e.facing * 14, sy - 10, sx - e.facing * 42, sy - 3);
-          ctx.stroke();
-          ctx.fillStyle = '#7CE38B';
-          ctx.beginPath(); ctx.arc(sx + e.facing * 20, sy - hPx * 0.65, 3, 0, Math.PI * 2); ctx.fill();
-        }
-        // 6) 红穗剑客：飘动朱红剑穗 + 居合水平红线预警
-        if (e.typeId === 'crimson_swordsman') {
-          const wave = Math.sin(this.world.frameCount * 0.22) * 6;
-          ctx.strokeStyle = '#D6453A';
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(sx - e.facing * 6, sy - hPx * 0.52);
-          ctx.quadraticCurveTo(sx - e.facing * 26, sy - hPx * 0.45 + wave, sx - e.facing * 42, sy - hPx * 0.34 - wave);
-          ctx.stroke();
-          if (e.heavyIai && isTelegraph) {
-            ctx.strokeStyle = 'rgba(214, 69, 58, 0.75)';
-            ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(sx, sy - hPx * 0.55); ctx.lineTo(sx + e.facing * 240, sy - hPx * 0.55); ctx.stroke();
-          }
-        }
+        ctx.restore();
+      }
+      this._drawSpriteCentered(ctx, resolvedKey, sx + animOx, sy + animOy, e.facing, s, drawRot, animSx, animSy, e.flashFrames > 0);
+
+      // 保留关键战术预警辅助线（蓑衣枪客扫下盘水花线 / 红穗剑客居合水平红线）
+      if (e.typeId === 'straw_spear' && e.attackKind === 'sweep' && isTelegraph) {
+        ctx.strokeStyle = 'rgba(246, 193, 119, 0.78)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(sx, sy - 4); ctx.lineTo(sx + e.facing * 165, sy - 4); ctx.stroke();
+      }
+      if (e.typeId === 'crimson_swordsman' && e.heavyIai && isTelegraph) {
+        ctx.strokeStyle = 'rgba(214, 69, 58, 0.78)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx, sy - hPx * 0.55); ctx.lineTo(sx + e.facing * 240, sy - hPx * 0.55); ctx.stroke();
       }
 
       // 起手攻击完美判定窗口：严格对齐 FEEL_CONFIG.perfectDodgeWindow，绘制高辨识 4 向十字星芒
@@ -1126,29 +1302,15 @@
         ctx.fillText('!', sx, sy - hPx - 18);
       }
 
-      // 独立黑铁大盾组件（铁盾刀客破盾前挂在身前，受击出现裂纹，破盾炸碎消失！）
-      if (e.cfg.hasFrontShield && e.shieldBrokenTimer <= 0) {
-        const shX = sx + e.facing * 28;
-        ctx.fillStyle = '#2B303A';
-        ctx.strokeStyle = '#5D6678';
-        ctx.lineWidth = 2.5;
+      // 铁盾刀客破韧提示（原画已自带完整黑铁大盾，破韧过半时叠加一抹金色盾裂微光）
+      if (e.cfg.hasFrontShield && e.shieldBrokenTimer <= 0 && e.poise < e.maxPoise * 0.65) {
+        const shX = sx + e.facing * 24;
+        ctx.strokeStyle = '#F6C177';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(shX - 9, sy - hPx + 10, 18, hPx - 14, 5);
-        ctx.fill();
+        ctx.moveTo(shX - 5, sy - hPx * 0.68);
+        ctx.lineTo(shX + 7, sy - hPx * 0.36);
         ctx.stroke();
-        // 铁盾铆钉
-        ctx.fillStyle = '#8C96A8';
-        ctx.fillRect(shX - 2, sy - hPx * 0.76, 4, 4);
-        ctx.fillRect(shX - 2, sy - hPx * 0.50, 4, 4);
-        ctx.fillRect(shX - 2, sy - hPx * 0.24, 4, 4);
-        if (e.poise < e.maxPoise * 0.65) {
-          ctx.strokeStyle = '#F6C177';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(shX - 5, sy - hPx * 0.70);
-          ctx.lineTo(shX + 7, sy - hPx * 0.36);
-          ctx.stroke();
-        }
       }
 
       // 头顶钉墙/破防/处决「斩」字与精简血条
@@ -1369,123 +1531,210 @@
         ctx.fill();
       }
 
-      // 2. 六境独立世界地标（按真实世界坐标绘制，跑图无缝过渡！）
-      const inView = (uLeft, uRight) => toScreenX(uRight) >= -120 && toScreenX(uLeft) <= W + 120;
+      // 2. 六境独立原著剧情地标（按真实世界坐标绘制，一路重现《后林有人喊》全流程！）
+      const inView = (uLeft, uRight) => toScreenX(uRight) >= -160 && toScreenX(uLeft) <= W + 160;
 
-      // 第一境（0~25）：村舍残檐 + 暖黄门灯 + 绵延矮竹篱
+      // 第一境（0~25）：山脚村口——阿禾家青瓦村舍 + 暖黄留灯 + 歪斜土地祠 + 绵延矮竹篱
       if (inView(0, 26)) {
         const vx = toScreenX(2.0);
-        ctx.fillStyle = 'rgba(38, 40, 42, 0.65)';
-        ctx.fillRect(vx - 80, groundY - 210, 200, 210);
+        // 村舍黑瓦白墙剪影
+        ctx.fillStyle = 'rgba(34, 38, 42, 0.72)';
+        ctx.fillRect(vx - 85, groundY - 215, 215, 215);
+        ctx.fillStyle = 'rgba(20, 22, 26, 0.85)';
         ctx.beginPath();
-        ctx.moveTo(vx - 110, groundY - 205); ctx.lineTo(vx + 150, groundY - 205);
-        ctx.lineTo(vx + 110, groundY - 255); ctx.lineTo(vx - 70, groundY - 255);
+        ctx.moveTo(vx - 118, groundY - 208); ctx.lineTo(vx + 160, groundY - 208);
+        ctx.lineTo(vx + 115, groundY - 265); ctx.lineTo(vx - 72, groundY - 265);
         ctx.closePath(); ctx.fill();
-        // 阿禾家门边暖灯
-        ctx.fillStyle = '#F6C177';
-        ctx.beginPath(); ctx.arc(vx + 112, groundY - 82, 5.5, 0, Math.PI * 2); ctx.fill();
-        // 竹篱剪影
-        ctx.strokeStyle = 'rgba(46, 56, 52, 0.42)';
+        // 门框与摇曳的暖黄门灯（阿禾娘留的灯）
+        ctx.fillStyle = 'rgba(18, 16, 14, 0.78)';
+        ctx.fillRect(vx + 62, groundY - 120, 48, 120);
+        const lampGlow = ctx.createRadialGradient(vx + 118, groundY - 88, 3, vx + 118, groundY - 88, 68);
+        lampGlow.addColorStop(0, 'rgba(255, 220, 130, 0.75)');
+        lampGlow.addColorStop(1, 'rgba(255, 190, 90, 0)');
+        ctx.fillStyle = lampGlow;
+        ctx.beginPath(); ctx.arc(vx + 118, groundY - 88, 68, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFE08A';
+        ctx.beginPath(); ctx.arc(vx + 118, groundY - 88, 6, 0, Math.PI * 2); ctx.fill();
+
+        // 歪斜的土地祠（原著第二场名地标）
+        const sx = toScreenX(14.5);
+        ctx.save();
+        ctx.translate(sx, groundY);
+        ctx.rotate(-0.06);
+        ctx.fillStyle = 'rgba(42, 46, 48, 0.72)';
+        ctx.fillRect(-34, -92, 68, 92);
+        ctx.beginPath(); ctx.moveTo(-48, -90); ctx.lineTo(48, -90); ctx.lineTo(28, -118); ctx.lineTo(-28, -118); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(22, 24, 26, 0.85)';
+        ctx.fillRect(-14, -56, 28, 56);
+        ctx.restore();
+
+        // 绵延矮竹篱与撞倒的半截竹竿
+        ctx.strokeStyle = 'rgba(44, 56, 50, 0.48)';
         ctx.lineWidth = 4;
-        for (let u = 4; u <= 24; u += 1.4) {
+        for (let u = 5.5; u <= 24; u += 1.35) {
           const fx = toScreenX(u);
-          ctx.beginPath(); ctx.moveTo(fx, groundY); ctx.lineTo(fx + 4, groundY - 68); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(fx, groundY); ctx.lineTo(fx + 3, groundY - 66); ctx.stroke();
         }
-        ctx.beginPath(); ctx.moveTo(toScreenX(4), groundY - 46); ctx.lineTo(toScreenX(24), groundY - 46); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(toScreenX(5.5), groundY - 46); ctx.lineTo(toScreenX(24), groundY - 46); ctx.stroke();
       }
 
-      // 第二境（25~50）：晾衣竹坪（高挑晾衣竹竿 + 雨风晃动的男人旧短褂）
+      // 第二境（25~50）：晾衣竹坪（高挑晾衣架 + 3个空衣钩 + 雨风晃动的哥哥旧短褂 + 密竹影）
       if (inView(25, 50)) {
-        const p1 = toScreenX(31.5), p2 = toScreenX(43.5);
-        ctx.strokeStyle = 'rgba(54, 62, 54, 0.58)';
+        const p1 = toScreenX(30.5), p2 = toScreenX(44.5);
+        ctx.strokeStyle = 'rgba(48, 58, 48, 0.65)';
         ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.moveTo(p1, groundY); ctx.lineTo(p1, groundY - 220);
-        ctx.moveTo(p2, groundY); ctx.lineTo(p2, groundY - 220);
-        ctx.moveTo(p1 - 16, groundY - 205); ctx.lineTo(p2 + 16, groundY - 205);
+        ctx.moveTo(p1, groundY); ctx.lineTo(p1 - 8, groundY - 228);
+        ctx.moveTo(p2, groundY); ctx.lineTo(p2 + 8, groundY - 228);
+        ctx.moveTo(p1 - 24, groundY - 212); ctx.lineTo(p2 + 24, groundY - 212);
         ctx.stroke();
-        // 孤零零的旧短褂
-        const sx = toScreenX(37.5);
-        const sway = Math.sin(t * 0.08) * 8;
-        ctx.fillStyle = 'rgba(72, 82, 92, 0.72)';
+        // 三个已经收走的空竹钩（呼应“收了三件，独独留下一件旧短褂”）
+        ctx.strokeStyle = 'rgba(38, 44, 42, 0.6)';
+        ctx.lineWidth = 2.5;
+        [33.2, 35.6, 41.8].forEach((hu) => {
+          const hx = toScreenX(hu);
+          ctx.beginPath(); ctx.moveTo(hx, groundY - 212); ctx.lineTo(hx, groundY - 196); ctx.stroke();
+        });
+        // 孤零零在雨风里晃动的粗布旧短褂
+        const sx = toScreenX(38.5);
+        const sway = Math.sin(t * 0.08) * 9;
+        ctx.fillStyle = 'rgba(66, 78, 88, 0.82)';
         ctx.beginPath();
-        ctx.moveTo(sx - 26, groundY - 202);
-        ctx.lineTo(sx + 26, groundY - 202);
-        ctx.lineTo(sx + 34 + sway, groundY - 122);
+        ctx.moveTo(sx - 28, groundY - 208);
+        ctx.lineTo(sx + 28, groundY - 208);
+        ctx.lineTo(sx + 44 + sway * 0.6, groundY - 178);
+        ctx.lineTo(sx + 28 + sway * 0.6, groundY - 168);
+        ctx.lineTo(sx + 32 + sway, groundY - 122);
         ctx.lineTo(sx - 28 + sway, groundY - 122);
+        ctx.lineTo(sx - 26 + sway * 0.5, groundY - 168);
+        ctx.lineTo(sx - 44 + sway * 0.5, groundY - 178);
         ctx.closePath(); ctx.fill();
       }
 
-      // 第三境（50~76）：双层栈木台（浓密高耸翠墨竹林）
+      // 第三境（50~76）：竹林深处与双层栈木（三层浓密翠墨竹林 + 飘落竹叶）
       if (inView(50, 76)) {
-        ctx.strokeStyle = 'rgba(42, 60, 56, 0.34)';
-        ctx.lineWidth = 7;
-        for (let u = 52; u <= 75; u += 2.6) {
+        ctx.strokeStyle = 'rgba(34, 52, 48, 0.42)';
+        ctx.lineWidth = 8;
+        for (let u = 50.5; u <= 75.5; u += 2.2) {
           const bx = toScreenX(u);
+          const bend = (u % 2 ? 18 : -14) + Math.sin(t * 0.04 + u) * 5;
           ctx.beginPath();
           ctx.moveTo(bx, groundY);
-          ctx.quadraticCurveTo(bx + (u % 2 ? 14 : -14), groundY * 0.45, bx + 20, 10);
+          ctx.quadraticCurveTo(bx + bend * 0.6, groundY * 0.48, bx + bend, 8);
           ctx.stroke();
+          // 竹节横纹
+          ctx.strokeStyle = 'rgba(20, 32, 30, 0.35)';
+          ctx.lineWidth = 2;
+          for (let h = 65; h < groundY - 40; h += 68) {
+            ctx.beginPath(); ctx.moveTo(bx - 5, groundY - h); ctx.lineTo(bx + 7, groundY - h); ctx.stroke();
+          }
+          ctx.strokeStyle = 'rgba(34, 52, 48, 0.42)';
+          ctx.lineWidth = 8;
         }
       }
 
-      // 第四境（76~103）：雾涧泥径（低空浓雾 + 两盏石灯笼）
+      // 第四境（76~103）：雾涧泥径（浓重贴地涧雾 + 苔藓青石灯笼暖晕 + 荒林界碑 + 枯芦苇）
       if (inView(76, 103)) {
-        ctx.fillStyle = 'rgba(180, 194, 198, 0.14)';
-        ctx.fillRect(toScreenX(76), groundY - 70, 27 * UNIT, 70);
+        const mistGrad = ctx.createLinearGradient(0, groundY - 110, 0, groundY);
+        mistGrad.addColorStop(0, 'rgba(205, 218, 222, 0)');
+        mistGrad.addColorStop(1, 'rgba(195, 210, 214, 0.24)');
+        ctx.fillStyle = mistGrad;
+        ctx.fillRect(toScreenX(76), groundY - 110, 27 * UNIT, 110);
+        // 枯芦苇丛
+        ctx.strokeStyle = 'rgba(48, 56, 52, 0.45)';
+        ctx.lineWidth = 2.5;
+        for (let u = 78; u <= 101; u += 1.7) {
+          const rx = toScreenX(u);
+          ctx.beginPath(); ctx.moveTo(rx, groundY); ctx.quadraticCurveTo(rx + 8, groundY - 38, rx + 16 + Math.sin(t * 0.08 + u) * 4, groundY - 58); ctx.stroke();
+        }
+        // 两盏微亮旧石灯笼
         [83.5, 96.5].forEach((lu) => {
           const lx = toScreenX(lu);
-          ctx.fillStyle = '#3A3E42';
-          ctx.fillRect(lx - 8, groundY - 68, 16, 68);
-          ctx.fillRect(lx - 18, groundY - 88, 36, 12);
-          ctx.fillStyle = 'rgba(246, 193, 119, 0.8)';
-          ctx.fillRect(lx - 6, groundY - 76, 12, 10);
+          const lg = ctx.createRadialGradient(lx, groundY - 72, 4, lx, groundY - 72, 74);
+          lg.addColorStop(0, 'rgba(255, 215, 130, 0.48)');
+          lg.addColorStop(1, 'rgba(255, 215, 130, 0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath(); ctx.arc(lx, groundY - 72, 74, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#363C40';
+          ctx.fillRect(lx - 9, groundY - 68, 18, 68);
+          ctx.fillRect(lx - 20, groundY - 92, 40, 14);
+          ctx.fillStyle = '#FFE08A';
+          ctx.fillRect(lx - 6, groundY - 78, 12, 11);
         });
       }
 
-      // 第五境（103~127）：断桥红布台（拱桥护栏 + 右侧斜枝飘荡的撕裂红布）
+      // 第五境（103~127）：断桥红布台（山涧拱桥残栏 + 右侧枯枝剧烈翻飞的撕裂朱红嫁衣布条！）
       if (inView(103, 127)) {
-        ctx.strokeStyle = 'rgba(54, 42, 34, 0.52)';
-        ctx.lineWidth = 5;
-        for (let u = 105; u <= 125; u += 3.2) {
+        // 桥下深涧滚滚暗雾
+        ctx.fillStyle = 'rgba(18, 22, 30, 0.35)';
+        ctx.fillRect(toScreenX(103), groundY - 24, 24 * UNIT, 24);
+        ctx.strokeStyle = 'rgba(54, 42, 34, 0.65)';
+        ctx.lineWidth = 6;
+        for (let u = 104.5; u <= 125.5; u += 3.0) {
+          if (u > 113 && u < 118) continue; // 中段桥栏塌断！
           const rx = toScreenX(u);
-          ctx.beginPath(); ctx.moveTo(rx, groundY); ctx.lineTo(rx, groundY - 56); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(rx, groundY); ctx.lineTo(rx, groundY - 62); ctx.stroke();
         }
-        ctx.beginPath(); ctx.moveTo(toScreenX(105), groundY - 48); ctx.lineTo(toScreenX(125), groundY - 48); ctx.stroke();
-        // 斜枝 + 朱红撕裂红布
-        const tx = toScreenX(124.2);
-        ctx.strokeStyle = '#2A2522';
-        ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.moveTo(tx + 40, groundY - 260); ctx.quadraticCurveTo(tx - 10, groundY - 190, tx - 56, groundY - 165); ctx.stroke();
-        const flutter = Math.sin(t * 0.15) * 10;
-        ctx.fillStyle = '#C8342E';
         ctx.beginPath();
-        ctx.moveTo(tx - 46, groundY - 168);
-        ctx.quadraticCurveTo(tx - 64 + flutter, groundY - 135, tx - 50 - flutter, groundY - 106);
-        ctx.lineTo(tx - 38 - flutter * 0.5, groundY - 114);
+        ctx.moveTo(toScreenX(104.5), groundY - 52); ctx.lineTo(toScreenX(113), groundY - 52);
+        ctx.moveTo(toScreenX(118), groundY - 52); ctx.lineTo(toScreenX(125.5), groundY - 52);
+        ctx.stroke();
+
+        // 苍劲斜伸老枯枝 + 翻飞朱红撕裂嫁衣布条
+        const tx = toScreenX(124.2);
+        ctx.strokeStyle = '#241F1D';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(tx + 55, groundY - 275);
+        ctx.quadraticCurveTo(tx - 6, groundY - 205, tx - 68, groundY - 172);
+        ctx.stroke();
+        const fl1 = Math.sin(t * 0.16) * 12;
+        const fl2 = Math.cos(t * 0.19) * 8;
+        ctx.fillStyle = '#C83028';
+        ctx.beginPath();
+        ctx.moveTo(tx - 54, groundY - 176);
+        ctx.quadraticCurveTo(tx - 78 + fl1, groundY - 138, tx - 58 - fl2, groundY - 96);
+        ctx.lineTo(tx - 44 - fl2 * 0.5, groundY - 106);
+        ctx.quadraticCurveTo(tx - 58 + fl1 * 0.7, groundY - 140, tx - 44, groundY - 174);
         ctx.closePath(); ctx.fill();
       }
 
-      // 第六境（127~152）或沙盒 Boss：旧水碓房（深墨木梁 + 缓慢转动残破大水车）
+      // 第六境（127~152）或沙盒 Boss：旧水碓房（室内木屋梁架 + 残破巨型水车 + 悬吊木槌剪影 + 墙角油灯与阿禾剪影！）
       if (inView(127, 152) || w.boss) {
-        const wheelU = w.mode === 'chapter' ? 145.5 : 15.5;
+        const millLeft = w.mode === 'chapter' ? toScreenX(127) : 0;
+        const millW = w.mode === 'chapter' ? 26 * UNIT : W;
+        const wheelU = w.mode === 'chapter' ? 144.8 : 15.5;
         const wx = toScreenX(wheelU);
         const wy = toScreenY(5.6);
-        if (w.mode === 'chapter') {
-          ctx.fillStyle = 'rgba(26, 22, 20, 0.45)';
-          ctx.fillRect(toScreenX(127), 0, 26 * UNIT, 44);
+
+        // 室内深色木屋桁架与立柱
+        ctx.fillStyle = 'rgba(20, 17, 16, 0.58)';
+        ctx.fillRect(millLeft, 0, millW, 46);
+        for (let u = (w.mode === 'chapter' ? 129 : 2); u <= (w.mode === 'chapter' ? 150 : 20); u += 6.5) {
+          const px = toScreenX(u);
+          ctx.fillRect(px - 10, 42, 20, groundY - 42);
         }
-        ctx.strokeStyle = 'rgba(42, 46, 62, 0.52)';
-        ctx.lineWidth = 9;
-        ctx.beginPath();
-        ctx.arc(wx, wy, 142, 0, Math.PI * 1.72);
-        ctx.stroke();
+
+        // 后景巨型残破水车
+        ctx.strokeStyle = 'rgba(54, 58, 74, 0.58)';
+        ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.arc(wx, wy, 146, 0, Math.PI * 1.72); ctx.stroke();
         for (let a = 0; a < 8; a++) {
           const ang = (a * Math.PI) / 4 + ((w.boss && w.boss.phase === 2) ? t * 0.01 : 0.2);
-          ctx.beginPath();
-          ctx.moveTo(wx, wy);
-          ctx.lineTo(wx + Math.cos(ang) * 142, wy + Math.sin(ang) * 142);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + Math.cos(ang) * 146, wy + Math.sin(ang) * 146); ctx.stroke();
+        }
+        // 后景悬吊的旧舂米木槌剪影（呼应原著旧水碓房）
+        const mx = toScreenX(w.mode === 'chapter' ? 136.5 : 8.5);
+        ctx.fillStyle = 'rgba(26, 23, 24, 0.62)';
+        ctx.fillRect(mx - 8, 42, 16, 150);
+        ctx.fillRect(mx - 36, 184, 72, 62);
+
+        // 右墙角油灯旁跌坐的阿禾剪影（方案A核心剧情视觉点睛！）
+        if (w.mode === 'chapter') {
+          const ax = toScreenX(148.2);
+          ctx.fillStyle = 'rgba(28, 30, 36, 0.85)';
+          ctx.beginPath(); ctx.arc(ax, groundY - 44, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(ax - 15, groundY - 34, 30, 34, 8); ctx.fill();
         }
       }
 
@@ -1592,132 +1841,91 @@
         ctx.beginPath(); ctx.ellipse(gx, groundY + 1, 32, 7, 0, 0, Math.PI * 2); ctx.fill();
       }
 
-      // 鬼步淡红水墨残影
-      for (const tr of (b.ghostTrails || [])) {
-        const ta = (tr.life / tr.maxLife) * 0.32;
-        const tx = toScreenX(tr.x), ty = toScreenY(tr.y);
-        ctx.save();
-        ctx.globalAlpha = ta;
-        ctx.fillStyle = '#C8342E';
-        ctx.beginPath();
-        ctx.moveTo(tx, ty - 118);
-        ctx.lineTo(tx - 24, ty);
-        ctx.lineTo(tx + 24, ty);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
       // 地面投影
-      ctx.fillStyle = 'rgba(20, 8, 12, 0.42)';
-      ctx.beginPath(); ctx.ellipse(bx, groundY + 2, 34, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(20, 8, 12, 0.40)';
+      ctx.beginPath(); ctx.ellipse(bx, groundY + 2, 32, 5.5, 0, 0, Math.PI * 2); ctx.fill();
 
-      // 长水袖抽鞭预警线 / 实抽红绸
+      // 长水袖抽鞭预警线 / 实抽红绸光带
       if (b.state === 'sleeve_whip_warn' || b.state === 'sleeve_whip_hit') {
         const reachPx = b.sleeveReach * UNIT;
         ctx.save();
         if (b.state === 'sleeve_whip_warn') {
-          ctx.strokeStyle = 'rgba(214, 69, 58, 0.65)';
+          ctx.strokeStyle = 'rgba(214, 69, 58, 0.68)';
           ctx.setLineDash([8, 6]);
           ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(bx, by - 66); ctx.lineTo(bx + b.facing * reachPx, by - 66); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bx, by - 56); ctx.lineTo(bx + b.facing * reachPx, by - 56); ctx.stroke();
         } else {
           ctx.strokeStyle = '#D63830';
-          ctx.lineWidth = 14;
+          ctx.lineWidth = 12;
           ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(bx, by - 66);
-          ctx.quadraticCurveTo(bx + b.facing * reachPx * 0.5, by - 78, bx + b.facing * reachPx, by - 62);
+          ctx.moveTo(bx, by - 56);
+          ctx.quadraticCurveTo(bx + b.facing * reachPx * 0.5, by - 68, bx + b.facing * reachPx, by - 52);
           ctx.stroke();
           ctx.strokeStyle = '#FFD7CC';
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 2.5;
           ctx.stroke();
         }
         ctx.restore();
       }
 
-      // 红衣女鬼主体绘制（与主角保持协调比例，缩至 0.76x 释放战场视野）
-      ctx.save();
-      ctx.translate(bx, by);
+      // 红衣女鬼 6 帧定稿原画映射（前摇蓄势与判定极点严格分帧 + 基准高度锁死 RB_01，绝不忽大忽小！）
+      let bossKey = 'RB_01';
       const isStun = b.state === 'stun';
-      const hoverBob = isStun ? 12 : Math.sin(t * 0.12) * 3.0;
-      ctx.translate(0, hoverBob);
-      ctx.scale(b.facing * 0.76, 0.76);
+      let bossOx = 0, bossRot = 0, bossSx = 1, bossSy = 1;
+      if (isStun) {
+        bossKey = 'RB_06';
+      } else if (b.state === 'umbrella_guard') {
+        bossKey = 'RB_05';
+        bossSx = 1.04; bossSy = 0.97;
+      } else if (b.state === 'sky_rise' || b.state === 'sleeve_array') {
+        bossKey = 'RB_04';
+      } else if (b.state === 'umbrella_thrust_warn' || b.state === 'sky_dive_warn') {
+        bossKey = 'RB_01';
+        const wProg = Math.min(1, b.stateFrame / 20);
+        bossOx = -b.facing * 12 * wProg;
+        bossRot = -0.10 * wProg;
+        bossSx = 1 - 0.05 * wProg; bossSy = 1 + 0.05 * wProg;
+      } else if (b.state === 'umbrella_thrust_hit' || b.state === 'sky_dive_hit') {
+        bossKey = 'RB_02';
+        bossOx = b.facing * 22;
+        bossRot = 0.08;
+        bossSx = 1.13; bossSy = 0.90;
+      } else if (b.state === 'sleeve_whip_warn' || b.state === 'shadow_dance_warn') {
+        bossKey = 'RB_01';
+        const wProg = Math.min(1, b.stateFrame / 22);
+        bossOx = -b.facing * 10 * wProg;
+        bossRot = -0.11 * wProg;
+      } else if (b.state === 'sleeve_whip_hit' || b.state === 'shadow_dance_hit') {
+        bossKey = 'RB_03';
+        bossOx = b.facing * 20;
+        bossRot = 0.09;
+        bossSx = 1.12; bossSy = 0.92;
+      }
 
-      const dressCol = flash ? '#FFFFFF' : '#B52424';
-      const darkRed = flash ? '#FFFFFF' : '#7A1618';
-      const sleeveWave = Math.sin(t * 0.2) * 10;
+      const resolvedBossKey = this._pickReady(bossKey, 'RB_01');
+      // 锁死以 RB_01 待机帧高度为基准，保证半跪 RB_06 与突刺 RB_02 等比自然不跳变！
+      const bossRefSp = this.atlas.sprites[this._pickReady('RB_01', resolvedBossKey)] || this.atlas.sprites[resolvedBossKey];
+      const bossScale = bossRefSp && bossRefSp.cropH ? (b.h * UNIT * 1.22) / bossRefSp.cropH : 0.28;
+      const hoverBob = isStun ? 0 : Math.sin(t * 0.12) * 3.5;
 
-      // 1) 后飘朱红长水袖
-      ctx.fillStyle = darkRed;
-      ctx.beginPath();
-      ctx.moveTo(-6, -86);
-      ctx.quadraticCurveTo(-48, -74 + sleeveWave, -76, -42 - sleeveWave * 0.6);
-      ctx.quadraticCurveTo(-44, -44 + sleeveWave * 0.4, -10, -64);
-      ctx.closePath();
-      ctx.fill();
+      // 鬼步淡红原画残影
+      for (const tr of (b.ghostTrails || [])) {
+        const ta = (tr.life / tr.maxLife) * 0.30;
+        const tx = toScreenX(tr.x), ty = toScreenY(tr.y);
+        ctx.save();
+        ctx.globalAlpha = ta;
+        this._drawSpriteCentered(ctx, resolvedBossKey, tx, ty, tr.facing, bossScale, 0, 1, 1, false);
+        ctx.restore();
+      }
 
-      // 2) 湿红嫁衣宽摆长裙（轻盈收腰 + 宽摆水墨下沿）
-      ctx.fillStyle = dressCol;
-      ctx.beginPath();
-      ctx.moveTo(-8, -96);
-      ctx.lineTo(10, -96);
-      ctx.quadraticCurveTo(22, -48, 32, isStun ? -14 : -4);
-      ctx.lineTo(-30, isStun ? -14 : -4);
-      ctx.quadraticCurveTo(-18, -48, -8, -96);
-      ctx.closePath();
-      ctx.fill();
-      // 金边嫁衣腰带
-      ctx.fillStyle = flash ? '#FFFFFF' : '#E6B86A';
-      ctx.fillRect(-10, -76, 20, 5);
-
-      // 3) 头部与乌黑长发（半遮苍白侧颜）
-      ctx.fillStyle = flash ? '#FFFFFF' : '#EAE4DC';
-      ctx.beginPath(); ctx.arc(2, -106, 11, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#15141A';
-      ctx.beginPath();
-      ctx.arc(-1, -108, 12, Math.PI * 0.75, Math.PI * 2.1);
-      ctx.lineTo(-14, -62);
-      ctx.lineTo(-22, -74);
-      ctx.closePath();
-      ctx.fill();
-
-      // 4) 前垂朱红水袖
-      ctx.fillStyle = dressCol;
-      ctx.beginPath();
-      ctx.moveTo(8, -84);
-      ctx.quadraticCurveTo(34, -72 - sleeveWave * 0.5, 48, -44 + sleeveWave * 0.4);
-      ctx.quadraticCurveTo(26, -50, 6, -66);
-      ctx.closePath();
-      ctx.fill();
-
-      // 5) 油纸红伞（撑开 / 合拢突刺 / 开伞架刀光弧）
-      if (b.umbrellaOpen) {
-        ctx.strokeStyle = '#3A2318';
-        ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.moveTo(14, -76); ctx.lineTo(18, -138); ctx.stroke();
-        // 伞面
-        ctx.fillStyle = flash ? '#FFFFFF' : '#C92B27';
-        ctx.strokeStyle = '#F6C177';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-36, -124);
-        ctx.quadraticCurveTo(18, -158, 70, -124);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        if (b.state === 'umbrella_guard') {
-          ctx.strokeStyle = '#FFE49C';
-          ctx.lineWidth = 3.5;
-          ctx.beginPath(); ctx.arc(22, -76, 48, -1.1, 1.1); ctx.stroke();
-        }
-      } else {
-        // 合拢成尖锐长伞枪平端向前
-        ctx.strokeStyle = '#C92B27';
-        ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(-18, -74); ctx.lineTo(68, -74); ctx.stroke();
-        ctx.fillStyle = '#FFF0E6';
-        ctx.beginPath(); ctx.moveTo(78, -74); ctx.lineTo(64, -79); ctx.lineTo(64, -69); ctx.closePath(); ctx.fill();
+      // 红衣女鬼本体原画绘制
+      ctx.save();
+      this._drawSpriteCentered(ctx, resolvedBossKey, bx + bossOx, by + hoverBob, b.facing, bossScale, bossRot, bossSx, bossSy, flash);
+      if (b.state === 'umbrella_guard') {
+        ctx.strokeStyle = '#FFE49C';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(bx + b.facing * 20, by - 60, 42, -1.1, 1.1); ctx.stroke();
       }
       ctx.restore();
 
