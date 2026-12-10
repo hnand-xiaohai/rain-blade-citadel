@@ -4,21 +4,25 @@
   -webkit-user-select: none;
 }
 
-body {
+html, body {
   margin: 0;
   background: #232220;
   color: #232220;
   font-family: "Songti SC", "STSong", "Microsoft YaHei", "PingFang SC", serif;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
 }
 
 #app {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
 }
 
 /* 顶部开发快捷栏（保留开发调试清晰度，配色统一为松烟墨+宣纸） */
@@ -809,3 +813,160 @@ body {
 }
 
 #helpbar b { color: #E5B869; }
+
+/* ================= 移动端横竖屏自适应 ================= */
+#stage,
+#touch-controls,
+#stick-zone,
+.t-btn {
+  touch-action: none;
+}
+
+#rotate-hint {
+  display: none;
+  background: #1B1A18;
+  border-top: 1px solid #3B3833;
+  color: #E5B869;
+  font-size: 12px;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  text-align: center;
+  padding: 8px 12px;
+}
+
+@media (pointer: coarse), (max-width: 960px), (max-height: 540px) {
+  #topbar,
+  #helpbar,
+  #douyin-capsule {
+    display: none;
+  }
+
+  #stage-wrap {
+    padding: 0;
+    gap: 0;
+  }
+
+  #stage {
+    border: none;
+    box-shadow: none;
+  }
+
+  .hud-pause {
+    top: 8px;
+    right: 12px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .home-layer {
+    padding: 10px 16px 12px;
+  }
+
+  .home-top {
+    padding-right: 0;
+  }
+
+  .cur-pill {
+    padding: 3px 9px;
+    font-size: 11px;
+  }
+
+  .cur-pill b {
+    font-size: 12.5px;
+  }
+
+  .home-title-block {
+    margin-bottom: 8px;
+  }
+
+  .home-title-block h1 {
+    font-size: clamp(24px, 5vw, 42px);
+    letter-spacing: 6px;
+  }
+
+  .home-title-block .subtitle {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .nav-hub {
+    gap: 6px;
+  }
+
+  .nav-tile {
+    padding: 6px 10px;
+  }
+
+  .nav-tile strong {
+    font-size: 13px;
+  }
+
+  .nav-tile small {
+    font-size: 10px;
+  }
+
+  .launch-hub {
+    gap: 6px;
+  }
+
+  .diff-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .pre-ad-check {
+    font-size: 11px;
+  }
+
+  .launch-btn {
+    padding: 8px 20px;
+    font-size: 15px;
+  }
+
+  #stick-zone {
+    left: 10px;
+    bottom: 6px;
+    transform-origin: left bottom;
+    transform: scale(0.92);
+  }
+
+  #action-cluster {
+    right: 10px;
+    bottom: 6px;
+    transform-origin: right bottom;
+    transform: scale(0.88);
+  }
+
+  .modal-box {
+    max-height: 92%;
+    overflow-y: auto;
+    padding: 14px 16px;
+  }
+
+  .card-row {
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .draft-card {
+    padding: 10px;
+  }
+
+  .card-wpn-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .draft-card h4 {
+    font-size: 14px;
+  }
+
+  .draft-card p {
+    font-size: 11px;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 768px) {
+  #rotate-hint {
+    display: block;
+  }
+}

@@ -469,6 +469,7 @@
     stickKnob.style.transform = 'translate(0px, 0px)';
     world.input.release('left');
     world.input.release('right');
+    world.input.release('up');
     world.input.release('down');
   }
   stickZone.addEventListener('pointerup', resetStick);
@@ -481,6 +482,7 @@
     stickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
     world.input.held.left = dx < -11;
     world.input.held.right = dx > 11;
+    world.input.held.up = dy < -18;
     world.input.held.down = dy > 18;
   }
 
